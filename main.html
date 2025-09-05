@@ -1,0 +1,4451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech CV - AI Career Center</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- TensorFlow.js for AI/ML -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+    
+    <!-- Face-api.js for face detection and facial expression analysis -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    
+    <!-- MediaPipe Face Mesh for detailed facial landmark detection -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1640029074/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1620248257/drawing_utils.js"></script>
+    
+    <!-- MediaPipe Pose Detection for body posture analysis -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js"></script>
+    
+    <!-- OpenCV.js for advanced image processing -->
+    <script async src="https://docs.opencv.org/4.8.0/opencv.js" onload="onOpenCvReady();" type="text/javascript"></script>
+    
+    <!-- Tesseract.js for OCR (Optical Character Recognition) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+    
+    <!-- PDF.js for PDF text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+    
+    <!-- Fabric.js for canvas manipulation -->
+    <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+    
+    <!-- Jimp for client-side image processing -->
+    <script src="https://cdn.jsdelivr.net/npm/jimp@0.22.10/browser/lib/jimp.min.js"></script>
+    
+    <!-- Additional image processing libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/sharp@0.32.6/dist/sharp.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas@2.11.2/build/Release/canvas.node"></script>
+    
+    <!-- Advanced Computer Vision Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@0.0.3/dist/face-landmarks-detection.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.0.0/dist/pose-detection.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/deeplab@0.2.1/dist/deeplab.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-segmentation@1.0.2/dist/body-segmentation.min.js"></script>
+    
+    <!-- Natural Language Processing Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/natural@6.5.0/dist/natural.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/compromise@14.10.0/builds/compromise.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sentiment@5.0.2/build/sentiment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ml-matrix@6.10.4/lib-es6/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stopword@2.0.8/dist/stopword.min.js"></script>
+    
+    <!-- Text Processing and Analysis -->
+    <script src="https://cdn.jsdelivr.net/npm/remove-accents@0.4.2/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/franc@6.0.0/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/keyword-extractor@0.0.25/lib/keyword_extractor.js"></script>
+    
+    <!-- Speech and Audio Processing -->
+    <script src="https://cdn.jsdelivr.net/npm/annyang@2.6.1/distrib/annyang.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/speechsynthesis-ssml@0.1.2/dist/speechsynthesis-ssml.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #667eea;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            padding: 1rem 0;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .mode-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .mode-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            min-height: 500px;
+        }
+
+        .mode-content {
+            display: none;
+        }
+
+        .mode-content.active {
+            display: block;
+        }        /* CV Analysis Styles */
+        .cv-analysis-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            height: 60vh;
+            min-height: 500px;
+        }
+
+        .upload-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px dashed #e2e8f0;
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .upload-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.03), transparent);
+            transition: transform 0.6s ease;
+            transform: translateX(-100%);
+        }
+
+        .upload-section:hover::before {
+            transform: translateX(100%);
+        }
+
+        .upload-section:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, rgba(118, 75, 162, 0.02) 100%);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.1);
+        }
+
+        .upload-section.has-file {
+            border-color: #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+        }
+
+        .upload-section.has-file::before {
+            background: linear-gradient(45deg, transparent, rgba(16, 185, 129, 0.05), transparent);
+        }        .upload-icon {
+            font-size: 3.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .upload-section:hover .upload-icon {
+            transform: scale(1.1);
+            color: #5a67d8;
+        }
+
+        .upload-section.has-file .upload-icon {
+            color: #10b981;
+        }
+
+        .upload-section h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+            position: relative;
+            z-index: 1;
+        }
+
+        .upload-section p {
+            font-size: 0.95rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .file-format-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #667eea;
+            font-weight: 500;
+            margin-top: 1rem;
+        }        .cv-results {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: 100%;
+            animation: slideUp 0.6s ease;
+            overflow-y: auto;
+        }
+
+        .cv-results.active {
+            display: flex;
+        }
+
+        .score-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }        .score-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 1rem;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            flex-shrink: 0;
+        }
+
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }        .score-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .score-label {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-description {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-gauge {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .gauge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .gauge-title {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 1rem;
+        }
+
+        .gauge-score {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .gauge-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gauge-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 1.5s ease;
+            position: relative;
+        }
+
+        .gauge-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s ease-in-out infinite;
+        }        .feedback-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .feedback-tabs {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1.5rem;
+            background: #f1f5f9;
+            padding: 0.3rem;
+            border-radius: 10px;
+        }
+
+        .feedback-tab {
+            flex: 1;
+            padding: 0.6rem 0.8rem;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .feedback-tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+        }
+
+        .feedback-content {
+            display: none;
+        }
+
+        .feedback-content.active {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .feedback-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .feedback-section h4 {
+            color: #1a202c;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .feedback-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .feedback-item {
+            background: #f8fafc;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            border-left: 3px solid #e2e8f0;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .feedback-item.strength {
+            border-left-color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .feedback-item.weakness {
+            border-left-color: #ef4444;
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .feedback-item.recommendation {
+            border-left-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .feedback-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }        /* Interview Mode Styles */
+        .interview-setup {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cv-upload {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cv-upload:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .cv-upload.has-file {
+            border-color: #48bb78;
+            background: rgba(72, 187, 120, 0.1);
+        }
+
+        .interview-config {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .config-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .config-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #2d3748;
+            font-size: 0.9rem;
+        }
+
+        .config-group select,
+        .config-group input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .interview-chat {
+            display: none;
+            height: 600px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .interview-chat.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .interview-controls {
+            background: #f8fafc;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .interview-status {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #48bb78;
+            animation: pulse 2s infinite;
+        }
+
+        .interview-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .control-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .control-btn.stop {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .control-btn.stop:hover {
+            background: #feb2b2;
+        }
+
+        .control-btn.camera {
+            background: #bee3f8;
+            color: #2b6cb0;
+        }
+
+        .control-btn.camera:hover {
+            background: #90cdf4;
+        }
+
+        .control-btn.camera.active {
+            background: #48bb78;
+            color: white;
+        }
+
+        .interview-main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .camera-panel {
+            width: 300px;
+            background: #f8fafc;
+            border-left: 1px solid #e2e8f0;
+            padding: 1rem;
+            display: none;
+        }
+
+        .camera-panel.active {
+            display: block;
+        }
+
+        .video-feed {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #1a202c;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        #candidateVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .behavior-analysis {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .behavior-score {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .behavior-score-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .behavior-score-number::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.2) 0%, transparent 70%);
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .behavior-score-number:hover::after,
+        .behavior-score-number.pulse::after {
+            transform: translate(-50%, -50%) scale(1.5);
+        }
+
+        .behavior-indicators {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .behavior-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .indicator-name {
+            color: #4a5568;
+        }
+
+        .indicator-status {
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .indicator-status::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .indicator-status:hover::before,
+        .indicator-status.updating::before {
+            left: 100%;
+        }
+
+        .indicator-status.good {
+            background: rgba(72, 187, 120, 0.1);
+            color: #48bb78;
+            border: 1px solid rgba(72, 187, 120, 0.2);
+        }
+
+        .indicator-status.average {
+            background: rgba(237, 137, 54, 0.1);
+            color: #ed8936;
+            border: 1px solid rgba(237, 137, 54, 0.2);
+        }
+
+        .indicator-status.poor {
+            background: rgba(245, 101, 101, 0.1);
+            color: #f56565;
+            border: 1px solid rgba(245, 101, 101, 0.2);
+        }
+
+        /* Pulsing animation for active analysis */
+        .behavior-analysis.active {
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { 
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+            }
+            50% { 
+                box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            }
+        }
+
+        /* Score number animations */
+        @keyframes scoreUpdate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .behavior-score-number.updating {
+            animation: scoreUpdate 0.5s ease-in-out;
+        }
+
+        /* CV Breakdown Styles */
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.4rem 0;
+            color: #4a5568;
+        }
+
+        .breakdown-item strong {
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .score-breakdown {
+            border: 1px solid #e2e8f0;
+        }
+
+        .interview-results {
+            display: none;
+            padding: 2rem;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: 15px;
+            margin: 1rem;
+        }
+
+        .interview-results.active {
+            display: block;
+        }
+
+        .results-header {
+            margin-bottom: 2rem;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .results-subtitle {
+            color: #4a5568;
+            font-size: 1rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .behavior-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .behavior-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+
+        .behavior-name {
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .behavior-score-small {
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .score-excellent {
+            background: rgba(72, 187, 120, 0.1);
+            color: #48bb78;
+        }
+
+        .score-good {
+            background: rgba(66, 153, 225, 0.1);
+            color: #4299e1;
+        }
+
+        .score-average {
+            background: rgba(237, 137, 54, 0.1);
+            color: #ed8936;
+        }
+
+        .score-poor {
+            background: rgba(245, 101, 101, 0.1);
+            color: #f56565;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #f8fafc;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .message.ai {
+            background: white;
+            border: 1px solid #e2e8f0;
+            margin-right: auto;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            margin-left: auto;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-right: 0.5rem;
+        }
+
+        .chat-input button {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }        /* Holland Test Styles */
+        .holland-test {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .test-progress {
+            background: #e2e8f0;
+            border-radius: 8px;
+            height: 6px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .test-progress-bar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+
+        .answer-options {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .answer-option {
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        .answer-option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .answer-option.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .test-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .nav-btn.secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results and Career Chat */
+        .test-results {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .test-results.active {
+            display: block;
+        }
+
+        .personality-type {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .personality-description {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .career-suggestions {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .career-chat {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .career-chat.active {
+            display: block;
+        }        .start-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin: 0 auto;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .loading {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            color: #667eea;
+            font-weight: 600;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .loading.show {
+            display: flex;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #e2e8f0;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .header {
+                margin-bottom: 1rem;
+                padding: 0.5rem 0;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .header p {
+                font-size: 0.9rem;
+            }
+
+            .mode-selector {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .mode-btn {
+                min-width: 200px;
+                padding: 0.7rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .content-area {
+                padding: 1rem;
+                min-height: 400px;
+            }
+
+            .interview-setup,
+            .cv-analysis-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                height: auto;
+            }
+
+            .cv-analysis-container {
+                min-height: 400px;
+            }
+
+            .upload-section,
+            .cv-upload,
+            .interview-config {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .upload-section h2 {
+                font-size: 1.2rem;
+            }
+
+            .upload-section p {
+                font-size: 0.85rem;
+            }
+
+            .upload-icon {
+                font-size: 2.5rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .cv-results {
+                margin-top: 1rem;
+            }
+
+            .feedback-section h4 {
+                font-size: 0.95rem;
+            }
+
+            .feedback-item {
+                padding: 0.7rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .score-number {
+                font-size: 2.2rem;
+            }
+
+            .score-card {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .holland-test {
+                max-width: 100%;
+            }
+
+            .question-card {
+                padding: 1.2rem;
+            }
+
+            .question-text {
+                font-size: 1rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .answer-option {
+                padding: 0.7rem;
+                font-size: 0.85rem;
+            }
+
+            .nav-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .start-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            /* Mobile interview adjustments */
+            .interview-chat {
+                height: 500px;
+            }
+
+            .interview-controls {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: stretch;
+            }
+
+            .interview-status {
+                justify-content: center;
+            }
+
+            .interview-actions {
+                justify-content: center;
+            }
+
+            .control-btn {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .interview-main {
+                flex-direction: column;
+            }
+
+            /* Mobile breakdown adjustments */
+            .breakdown-grid {
+                grid-template-columns: 1fr !important;
+                gap: 0.3rem !important;
+            }
+
+            .breakdown-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.3rem 0;
+                border-bottom: 1px solid #e9ecef;
+            }
+
+            .breakdown-item:last-child {
+                border-bottom: none;
+            }
+
+            .camera-panel {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid #e2e8f0;
+                padding: 0.8rem;
+            }
+
+            .video-feed {
+                width: 200px;
+                height: 150px;
+                margin: 0 auto 1rem auto;
+            }
+
+            .behavior-analysis {
+                padding: 0.8rem;
+            }
+
+            .behavior-score-number {
+                font-size: 1.5rem;
+            }
+
+            .behavior-indicator {
+                font-size: 0.8rem;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .result-card {
+                padding: 1rem;
+            }
+
+            .back-btn {
+                top: 0.5rem;
+                left: 0.5rem;
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* ================ NLP ANALYSIS STYLES ================ */
+        #nlp-analysis-display {
+            animation: slideInFromTop 0.6s ease-out;
+            border-left: 4px solid #f093fb;
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================ ENHANCED BEHAVIOR ANALYSIS STYLES ================ */
+        .enhanced-analysis {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .overall-score {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .overall-score h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .detailed-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .score-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .score-value {
+            font-weight: 700;
+            padding: 0.3rem 0.6rem;
+            border-radius: 15px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .score-value.excellent {
+            background: #10b981;
+        }
+
+        .score-value.good {
+            background: #3b82f6;
+        }
+
+        .score-value.average {
+            background: #f59e0b;
+        }
+
+        .score-value.poor {
+            background: #ef4444;
+        }
+
+        .ai-capabilities {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .ai-capabilities h4 {
+            margin: 0 0 1rem 0;
+            color: #fbbf24;
+            font-size: 1.1rem;
+        }
+
+        .capability {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        .capability:last-child {
+            border-bottom: none;
+        }
+
+        .capability.active {
+            color: #10b981;
+        }
+
+        .capability.inactive {
+            color: #ef4444;
+            opacity: 0.7;
+        }
+
+        .recommendations {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .recommendations h4 {
+            margin: 0 0 1rem 0;
+            color: #fbbf24;
+            font-size: 1.1rem;
+        }
+
+        .recommendation {
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            border-left: 4px solid;
+        }
+
+        .recommendation:last-child {
+            margin-bottom: 0;
+        }
+
+        .recommendation.high {
+            background: rgba(239, 68, 68, 0.1);
+            border-left-color: #ef4444;
+            color: #fecaca;
+        }
+
+        .recommendation.medium {
+            background: rgba(245, 158, 11, 0.1);
+            border-left-color: #f59e0b;
+            color: #fed7aa;
+        }
+
+        .recommendation.low {
+            background: rgba(59, 130, 246, 0.1);
+            border-left-color: #3b82f6;
+            color: #bfdbfe;
+        }
+
+        /* Real-time analysis container */
+        #real-time-analysis {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            max-width: 400px;
+            z-index: 1000;
+            pointer-events: auto;
+        }
+
+        /* Mobile responsive for enhanced analysis */
+        @media (max-width: 768px) {
+            .enhanced-analysis {
+                padding: 1rem;
+                margin: 0.5rem 0;
+            }
+
+            .detailed-scores {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .overall-score h3 {
+                font-size: 1.2rem;
+            }
+
+            #real-time-analysis {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                max-width: 100%;
+                margin: 1rem 0;
+            }
+
+            .score-item {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .recommendation {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">
+        <span class="material-symbols-outlined">arrow_back</span>
+        Quay lại
+    </a>
+
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Career Center</h1>
+            <p>Trung tâm AI tích hợp: Phân tích CV, Phỏng vấn ảo và Tư vấn nghề nghiệp với công nghệ Gemini AI</p>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="cv-analysis">
+                <span class="material-symbols-outlined">assessment</span>
+                Phân Tích CV
+            </button>
+            <button class="mode-btn" data-mode="interview">
+                <span class="material-symbols-outlined">smart_toy</span>
+                Phỏng Vấn Ảo
+            </button>
+            <button class="mode-btn" data-mode="holland">
+                <span class="material-symbols-outlined">psychology_alt</span>
+                Tư Vấn Nghề Nghiệp
+            </button>
+        </div>
+
+        <div class="content-area">
+            <!-- CV Analysis Mode -->
+            <div class="mode-content active" id="cv-analysis-mode">
+                <div class="cv-analysis-container">
+                    <div class="upload-section" id="cv-upload-section">
+                        <div class="upload-icon">
+                            <span class="material-symbols-outlined">upload_file</span>
+                        </div>
+                        <h2>Phân Tích & Chấm Điểm CV</h2>
+                        <p>Tải lên CV của bạn để nhận được đánh giá chi tiết từ AI</p>
+                        <p style="margin-top: 0.5rem; color: #e53e3e; font-size: 0.9rem; font-weight: 600;">
+                            ⚠️ Hiện tại chỉ hỗ trợ CV dạng hình ảnh: JPG, PNG (Tối đa 10MB)
+                        </p>
+                        
+                        <!-- Công thức tính điểm CV -->
+                        <div class="scoring-formula" style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 1rem; margin: 1rem 0; font-size: 0.85rem;">
+                            <h4 style="margin: 0 0 0.5rem 0; color: #495057; font-size: 0.9rem;">
+                                <span class="material-symbols-outlined" style="font-size: 1rem; vertical-align: middle; margin-right: 0.3rem;">calculate</span>
+                                Công Thức Tính Điểm CV (100 điểm)
+                            </h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; color: #6c757d;">
+                                <div>• <strong>Trình bày & Định dạng:</strong> 20 điểm</div>
+                                <div>• <strong>Thông tin cá nhân:</strong> 15 điểm</div>
+                                <div>• <strong>Kinh nghiệm làm việc:</strong> 25 điểm</div>
+                                <div>• <strong>Học vấn & Chứng chỉ:</strong> 20 điểm</div>
+                                <div>• <strong>Kỹ năng chuyên môn:</strong> 15 điểm</div>
+                                <div>• <strong>Tính phù hợp vị trí:</strong> 5 điểm</div>
+                            </div>
+                            <p style="margin: 0.5rem 0 0 0; font-style: italic; color: #6c757d; font-size: 0.8rem;">
+                                * AI sẽ đánh giá từng tiêu chí và tổng hợp điểm số cuối cùng
+                            </p>
+                        </div>
+                        <input type="file" id="cv-analysis-file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display: none;">
+                        <div id="cv-file-info" style="display: none; margin-top: 1rem;">
+                            <p id="cv-file-name" style="font-weight: 600; color: #48bb78;"></p>
+                        </div>
+                        <button class="start-btn" id="analyze-cv-btn" style="margin-top: 1.5rem; display: none;">
+                            <span class="material-symbols-outlined">psychology</span>
+                            Phân Tích CV
+                        </button>
+                    </div>
+
+                    <div class="cv-results" id="cv-analysis-results">
+                        <div class="score-card">
+                            <div class="score-number" id="cv-score">--</div>
+                            <p>Điểm CV</p>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">Trên thang điểm 100</p>
+                            <div id="cv-rating" style="margin-top: 0.5rem; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600; display: inline-block;"></div>
+                        </div>
+                        
+                        <!-- Breakdown điểm số chi tiết -->
+                        <div class="score-breakdown" id="cv-score-breakdown" style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; display: none;">
+                            <h4 style="margin: 0 0 0.8rem 0; color: #495057; font-size: 0.9rem;">
+                                <span class="material-symbols-outlined" style="font-size: 1rem; vertical-align: middle; margin-right: 0.3rem;">analytics</span>
+                                Chi Tiết Điểm Số
+                            </h4>
+                            <div class="breakdown-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.85rem;">
+                                <div class="breakdown-item">
+                                    <span>Trình bày & Định dạng:</span>
+                                    <strong id="score-presentation">--/20</strong>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Thông tin cá nhân:</span>
+                                    <strong id="score-personal">--/15</strong>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Kinh nghiệm làm việc:</span>
+                                    <strong id="score-experience">--/25</strong>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Học vấn & Chứng chỉ:</span>
+                                    <strong id="score-education">--/20</strong>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Kỹ năng chuyên môn:</span>
+                                    <strong id="score-skills">--/15</strong>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Tính phù hợp vị trí:</span>
+                                    <strong id="score-relevance">--/5</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-card">
+                            <div class="feedback-section">
+                                <h4>
+                                    <span class="material-symbols-outlined" style="color: #48bb78;">check_circle</span>
+                                    Điểm Mạnh
+                                </h4>
+                                <div id="cv-strengths"></div>
+                            </div>
+                            <div class="feedback-section">
+                                <h4>
+                                    <span class="material-symbols-outlined" style="color: #f56565;">error</span>
+                                    Cần Cải Thiện
+                                </h4>
+                                <div id="cv-weaknesses"></div>
+                            </div>
+                            <div class="feedback-section">
+                                <h4>
+                                    <span class="material-symbols-outlined" style="color: #667eea;">lightbulb</span>
+                                    Đề Xuất
+                                </h4>
+                                <div id="cv-recommendations"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Mode -->
+            <div class="mode-content" id="interview-mode">
+                <div class="interview-setup" id="interview-setup">
+                    <div class="cv-upload" id="interview-cv-upload">
+                        <div style="font-size: 3rem; color: #cbd5e0; margin-bottom: 1rem;">
+                            <span class="material-symbols-outlined">upload_file</span>
+                        </div>
+                        <h3>Tải CV của bạn</h3>
+                        <p>Kéo thả hoặc click để chọn file CV (PDF, DOC, DOCX, JPG, PNG)</p>
+                        <input type="file" id="interview-cv-file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display: none;">
+                        <div id="interview-cv-info" style="display: none; margin-top: 1rem;">
+                            <p id="interview-cv-name" style="font-weight: 600; color: #48bb78;"></p>
+                        </div>
+                    </div>
+
+                    <div class="interview-config">
+                        <h3 style="margin-bottom: 1.5rem; color: #2d3748;">Cấu hình phỏng vấn</h3>
+                        
+                        <div class="config-group">
+                            <label for="job-position">Vị trí ứng tuyển</label>
+                            <select id="job-position">
+                                <option value="frontend">Frontend Developer</option>
+                                <option value="backend">Backend Developer</option>
+                                <option value="fullstack">Fullstack Developer</option>
+                                <option value="mobile">Mobile Developer</option>
+                                <option value="devops">DevOps Engineer</option>
+                                <option value="data">Data Scientist</option>
+                                <option value="marketing">Marketing Specialist</option>
+                                <option value="design">UI/UX Designer</option>
+                                <option value="business">Business Analyst</option>
+                                <option value="manager">Project Manager</option>
+                            </select>
+                        </div>
+
+                        <div class="config-group">
+                            <label for="interview-level">Cấp độ</label>
+                            <select id="interview-level">
+                                <option value="junior">Junior (0-2 năm)</option>
+                                <option value="mid">Mid-level (2-5 năm)</option>
+                                <option value="senior">Senior (5+ năm)</option>
+                            </select>
+                        </div>
+
+                        <div class="config-group">
+                            <label for="interview-duration">Thời gian (phút)</label>
+                            <select id="interview-duration">
+                                <option value="5">5 phút (Thử nghiệm)</option>
+                                <option value="10">10 phút (Nhanh)</option>
+                                <option value="15">15 phút (Ngắn)</option>
+                                <option value="30">30 phút (Tiêu chuẩn)</option>
+                                <option value="45">45 phút (Đầy đủ)</option>
+                            </select>
+                        </div>
+
+                        <button class="start-btn" id="start-interview">
+                            <span class="material-symbols-outlined">play_arrow</span>
+                            Bắt đầu phỏng vấn
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interview-chat" id="interview-chat">
+                    <div class="chat-header">
+                        <span class="material-symbols-outlined">smart_toy</span>
+                        <span>AI Interviewer</span>
+                        <div style="margin-left: auto;" id="interview-timer">00:00</div>
+                    </div>
+                    
+                    <div class="interview-controls">
+                        <div class="interview-status">
+                            <div class="status-item">
+                                <div class="status-indicator"></div>
+                                <span>Đang phỏng vấn</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">videocam</span>
+                                <span>Camera: <span id="camera-status">Tắt</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="interview-actions">
+                            <button class="control-btn camera" id="toggle-camera">
+                                <span class="material-symbols-outlined">videocam</span>
+                                Bật Camera
+                            </button>
+                            <button class="control-btn stop" id="stop-interview">
+                                <span class="material-symbols-outlined">stop</span>
+                                Dừng Phỏng Vấn
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="interview-main">
+                        <div class="chat-area">
+                            <div class="chat-messages" id="chat-messages"></div>
+                            <div class="chat-input">
+                                <input type="text" id="user-response" placeholder="Nhập câu trả lời của bạn...">
+                                <button id="send-response">
+                                    <span class="material-symbols-outlined">send</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="camera-panel" id="camera-panel">
+                            <div class="video-feed">
+                                <video id="candidateVideo" autoplay muted></video>
+                                <div class="camera-overlay" id="camera-overlay">
+                                    <div>
+                                        <span class="material-symbols-outlined" style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">videocam_off</span>
+                                        Camera tắt
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="behavior-analysis">
+                                <div class="behavior-score">
+                                    <div class="behavior-score-number" id="real-time-score">--</div>
+                                    <div style="font-size: 0.8rem; color: #4a5568;">Điểm hành vi</div>
+                                </div>
+                                
+                                <div class="behavior-indicators">
+                                    <div class="behavior-indicator">
+                                        <span class="indicator-name">Giao tiếp mắt</span>
+                                        <span class="indicator-status good" id="eye-contact-status">Tốt</span>
+                                    </div>
+                                    <div class="behavior-indicator">
+                                        <span class="indicator-name">Biểu cảm</span>
+                                        <span class="indicator-status average" id="expression-status">TB</span>
+                                    </div>
+                                    <div class="behavior-indicator">
+                                        <span class="indicator-name">Tư thế</span>
+                                        <span class="indicator-status good" id="posture-status">Tốt</span>
+                                    </div>
+                                    <div class="behavior-indicator">
+                                        <span class="indicator-name">Tự tin</span>
+                                        <span class="indicator-status average" id="confidence-status">TB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Enhanced Real-time Analysis Display -->
+                            <div id="real-time-analysis">
+                                <!-- Enhanced behavior analysis will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-results" id="interview-results">
+                    <div class="results-header">
+                        <h2 class="results-title">Kết Quả Phỏng Vấn</h2>
+                        <p class="results-subtitle">Phân tích toàn diện về hiệu suất phỏng vấn của bạn</p>
+                    </div>
+
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <h3>
+                                <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 0.5rem;">psychology</span>
+                                Phân Tích Hành Vi
+                            </h3>
+                            <div class="behavior-breakdown" id="behavior-breakdown">
+                                <!-- Sẽ được điền bởi JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="result-card">
+                            <h3>
+                                <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 0.5rem;">chat</span>
+                                Đánh Giá Phỏng Vấn
+                            </h3>
+                            <div id="interview-feedback">
+                                <!-- Sẽ được điền bởi JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                        <button class="start-btn" onclick="restartInterview()">
+                            <span class="material-symbols-outlined">refresh</span>
+                            Phỏng Vấn Lại
+                        </button>
+                        <button class="start-btn" onclick="downloadReport()">
+                            <span class="material-symbols-outlined">download</span>
+                            Tải Báo Cáo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Holland Test Mode -->
+            <div class="mode-content" id="holland-mode">
+                <div class="holland-test">
+                    <div class="test-progress">
+                        <div class="test-progress-bar" id="progress-bar"></div>
+                    </div>
+
+                    <div id="holland-questions">
+                        <!-- Questions will be generated here -->
+                    </div>
+
+                    <div class="test-results" id="test-results">
+                        <div class="personality-type" id="personality-type"></div>
+                        <div class="personality-description" id="personality-description"></div>
+                        
+                        <div class="career-suggestions" id="career-suggestions">
+                            <h3 style="margin-bottom: 1rem;">Nghề nghiệp phù hợp</h3>
+                            <div id="suggested-careers"></div>
+                        </div>
+
+                        <button class="start-btn" id="start-career-chat">
+                            <span class="material-symbols-outlined">chat</span>
+                            Tư vấn với AI Career Coach
+                        </button>
+
+                        <div class="career-chat" id="career-chat">
+                            <div class="interview-chat active">
+                                <div class="chat-header">
+                                    <span class="material-symbols-outlined">psychology</span>
+                                    <span>AI Career Coach</span>
+                                </div>
+                                <div class="chat-messages" id="career-chat-messages"></div>
+                                <div class="chat-input">
+                                    <input type="text" id="career-question" placeholder="Hỏi về nghề nghiệp, tương lai...">
+                                    <button id="send-career-question">
+                                        <span class="material-symbols-outlined">send</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <span>AI đang xử lý...</span>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const GEMINI_API_KEY = 'AIzaSyCJSFuwfGU42gcomE7EDeFhLZLmBDkyg0Q';
+        const GEMINI_MODEL = 'gemini-1.5-flash-latest';
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;        // Global variables
+        let currentMode = 'cv-analysis';
+        let uploadedCV = null;
+        let currentQuestion = 0; // các hàm data 
+        let hollandAnswers = [];
+        let interviewStartTime = null;
+        let interviewTimer = null;
+        let personalityType = null;
+        let cameraStream = null;
+        let isRecording = false;
+        let behaviorData = null;
+        let behaviorAnalysisInterval = null;
+        let interviewMessages = [];
+        let behaviorScores = {
+            communication: 0,
+            confidence: 0,
+            eyeContact: 0,
+            posture: 0,
+            expression: 0
+        };
+
+        // Career data
+        let careerData = {};    
+        let roadmapData = {};
+        let isDataLoaded = false;
+
+        // Holland Test Questions
+        const hollandQuestions = [
+            {
+                question: "Bạn thích làm việc với tay và sử dụng các công cụ, máy móc?",
+                type: "R",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn có hứng thú với việc nghiên cứu, phân tích dữ liệu và giải quyết vấn đề phức tạp?",
+                type: "I",
+                answers: [
+                    { text: "Rất hứng thú", score: 3 },
+                    { text: "Hứng thú", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không hứng thú", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn thích các hoạt động sáng tạo như vẽ, viết, thiết kế?",
+                type: "A",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn thích giúp đỡ, dạy dỗ và chăm sóc người khác?",
+                type: "S",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn thích lãnh đạo, thuyết phục và có ảnh hưởng đến người khác?",
+                type: "E",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn thích làm việc với số liệu, báo cáo và các công việc có tính hệ thống?",
+                type: "C",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn thích làm việc ngoài trời và các hoạt động thể chất?",
+                type: "R",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn thích tìm hiểu về khoa học, công nghệ và các lý thuyết mới?",
+                type: "I",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn thích thể hiện bản thân qua âm nhạc, nghệ thuật hoặc văn học?",
+                type: "A",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            },
+            {
+                question: "Bạn thích làm việc trong môi trường có cấu trúc rõ ràng và quy trình cụ thể?",
+                type: "C",
+                answers: [
+                    { text: "Rất thích", score: 3 },
+                    { text: "Thích", score: 2 },
+                    { text: "Bình thường", score: 1 },
+                    { text: "Không thích", score: 0 }
+                ]
+            }
+        ];
+
+        // Holland personality types
+        const hollandTypes = {
+            R: { 
+                name: "Realistic (Thực tế)", 
+                description: "Bạn thích làm việc với tay, máy móc và các hoạt động thực tế. Phù hợp với các nghề kỹ thuật, xây dựng.",
+                careers: ["Kỹ sư", "Thợ máy", "Kiến trúc sư", "Lập trình viên", "Thợ điện"]
+            },
+            I: { 
+                name: "Investigative (Nghiên cứu)", 
+                description: "Bạn thích tìm hiểu, phân tích và giải quyết vấn đề. Phù hợp với các nghề khoa học, nghiên cứu.",
+                careers: ["Nhà khoa học", "Bác sĩ", "Nhà nghiên cứu", "Kỹ sư phần mềm", "Dược sĩ"]
+            },
+            A: { 
+                name: "Artistic (Nghệ thuật)", 
+                description: "Bạn có tính sáng tạo cao và thích thể hiện bản thân. Phù hợp với các nghề nghệ thuật, thiết kế.",
+                careers: ["Nhà thiết kế", "Nghệ sĩ", "Nhà văn", "Diễn viên", "Nhiếp ảnh gia"]
+            },
+            S: { 
+                name: "Social (Xã hội)", 
+                description: "Bạn thích giúp đỡ và tương tác với người khác. Phù hợp với các nghề giáo dục, chăm sóc.",
+                careers: ["Giáo viên", "Y tá", "Tư vấn viên", "Nhân viên xã hội", "Huấn luyện viên"]
+            },
+            E: { 
+                name: "Enterprising (Kinh doanh)", 
+                description: "Bạn thích lãnh đạo và thuyết phục. Phù hợp với các nghề quản lý, kinh doanh.",
+                careers: ["Quản lý", "Nhân viên bán hàng", "Luật sư", "Giám đốc", "Doanh nhân"]
+            },
+            C: {
+                name: "Conventional (Truyền thống)", 
+                description: "Bạn thích trật tự và làm việc có hệ thống. Phù hợp với các nghề văn phòng, tài chính.",
+                careers: ["Kế toán", "Thư ký", "Nhân viên ngân hàng", "Chuyên viên tài chính", "Quản trị viên"]
+            }
+        };
+
+        // DOM Elements
+        const modeButtons = document.querySelectorAll('.mode-btn');
+        const modeContents = document.querySelectorAll('.mode-content');
+        
+        // CV Analysis Elements
+        const cvUploadSection = document.getElementById('cv-upload-section');
+        const cvAnalysisFile = document.getElementById('cv-analysis-file');
+        const analyzeCvBtn = document.getElementById('analyze-cv-btn');
+        const cvAnalysisResults = document.getElementById('cv-analysis-results');
+        
+        // Interview Elements
+        const interviewCvUpload = document.getElementById('interview-cv-upload');
+        const interviewCvFile = document.getElementById('interview-cv-file');
+        const startInterviewBtn = document.getElementById('start-interview');
+        const interviewChat = document.getElementById('interview-chat');
+        const interviewSetup = document.getElementById('interview-setup');
+        const chatMessages = document.getElementById('chat-messages');
+        const userResponse = document.getElementById('user-response');
+        const sendResponse = document.getElementById('send-response');
+        const toggleCameraBtn = document.getElementById('toggle-camera');
+        const stopInterviewBtn = document.getElementById('stop-interview');
+        const cameraPanel = document.getElementById('camera-panel');
+        const candidateVideo = document.getElementById('candidateVideo');
+        const interviewResults = document.getElementById('interview-results');
+        
+        // Holland Test Elements
+        const hollandQuestionsDiv = document.getElementById('holland-questions');
+        const testResults = document.getElementById('test-results');
+        const startCareerChat = document.getElementById('start-career-chat');
+        const careerChat = document.getElementById('career-chat');
+        const careerChatMessages = document.getElementById('career-chat-messages');
+        const careerQuestion = document.getElementById('career-question');
+        const sendCareerQuestion = document.getElementById('send-career-question');
+        
+        const loading = document.getElementById('loading');
+
+        // ================== AI/ML MODEL VARIABLES ==================
+        // Computer Vision Models
+        let faceAPIModel = null;
+        let faceApiLoaded = false;
+        let blazeFaceModel = null;
+        let poseDetectionModel = null;
+        let bodySegmentationModel = null;
+        let deeplabModel = null;
+        let mediaPipeFaceMesh = null;
+        let mediaPipePose = null;
+        let mediaPipeLoaded = false;
+        let openCvLoaded = false;
+        let analysisCanvas = null;
+        let analysisContext = null;
+        let faceDetector = null;
+        let pose = null;
+        let faceMesh = null;
+
+        // NLP Models
+        let sentimentAnalyzer = null;
+        let naturalNLP = null;
+        let compromiseNLP = null;
+        let keywordExtractor = null;
+        let textProcessor = null;
+
+        // Speech Models
+        let speechRecognition = null;
+        let speechSynthesis = null;
+        let isListening = false;
+
+        // Analysis state
+        let isAnalyzing = false;
+        let analysisInterval = null;
+        let lastAnalysisTime = 0;
+        let behaviorHistory = {
+            eyeContact: [],
+            expression: [],
+            posture: [],
+            confidence: []
+        };
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });        function initializeApp() {
+            setupEventListeners();
+            generateHollandQuestions();
+            loadCareerData();
+            loadBehaviorData();
+            initializeAIModels(); // Khởi tạo các AI models
+            
+            // If Holland mode is initially selected, initialize it
+            if (currentMode === 'holland') {
+                setTimeout(() => {
+                    initializeHollandTest();
+                }, 200);
+            }
+        }
+
+        // Initialize AI/ML Models
+        async function initializeAIModels() {
+            console.log('Initializing AI/ML models for behavior analysis and NLP...');
+            
+            // Show AI loading notification
+            const loadingNotification = showAILoadingNotification();
+            
+            try {
+                // Initialize Computer Vision Models
+                await initializeFaceAPI();
+                await initializeMediaPipe();
+                await initializeOpenCV();
+                await initializeAdvancedComputerVision();
+                
+                // Initialize NLP Models
+                await initializeNLPModels();
+                
+                // Initialize Speech Recognition
+                await initializeSpeechModels();
+                
+                console.log('All AI models initialization completed');
+                
+                // Hide loading notification
+                hideAILoadingNotification(loadingNotification);
+                
+                // Show AI ready notification
+                showAIReadyNotification();
+            } catch (error) {
+                console.error('Error initializing AI models:', error);
+                
+                // Hide loading notification
+                hideAILoadingNotification(loadingNotification);
+                
+                // Show error notification
+                alert('Có lỗi xảy ra khi khởi tạo mô hình AI. Vui lòng làm mới trang và thử lại!');
+            }
+        }
+
+        async function initializeAdvancedComputerVision() {
+            try {
+                console.log('Loading advanced computer vision models...');
+                
+                // Initialize BlazeFace for fast face detection
+                if (typeof blazeface !== 'undefined') {
+                    blazeFaceModel = await blazeface.load();
+                    console.log('BlazeFace model loaded');
+                }
+                
+                // Initialize TensorFlow Pose Detection
+                if (typeof poseDetection !== 'undefined') {
+                    const detectorConfig = {
+                        modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
+                        enableSmoothing: true,
+                        multiPoseMaxDimension: 256,
+                        enableTracking: true,
+                        trackerType: poseDetection.TrackerType.BoundingBox
+                    };
+                    poseDetectionModel = await poseDetection.createDetector(
+                        poseDetection.SupportedModels.MoveNet, 
+                        detectorConfig
+                    );
+                    console.log('Pose Detection model loaded');
+                }
+                
+                // Initialize Body Segmentation
+                if (typeof bodySegmentation !== 'undefined') {
+                    bodySegmentationModel = await bodySegmentation.createSegmenter(
+                        bodySegmentation.SupportedModels.MediaPipeSelfieSegmentation,
+                        { modelType: 'general' }
+                    );
+                    console.log('Body Segmentation model loaded');
+                }
+                
+                // Initialize DeepLab for semantic segmentation
+                if (typeof deeplab !== 'undefined') {
+                    deeplabModel = await deeplab.load();
+                    console.log('DeepLab model loaded');
+                }
+                
+            } catch (error) {
+                console.error('Error loading advanced computer vision models:', error);
+            }
+        }
+
+        async function initializeNLPModels() {
+            try {
+                console.log('Initializing NLP models...');
+                
+                // Initialize Sentiment Analysis
+                if (typeof Sentiment !== 'undefined') {
+                    sentimentAnalyzer = new Sentiment();
+                    console.log('Sentiment analyzer initialized');
+                }
+                
+                // Initialize Natural NLP
+                if (typeof natural !== 'undefined') {
+                    naturalNLP = natural;
+                    console.log('Natural NLP initialized');
+                }
+                
+                // Initialize Compromise NLP
+                if (typeof nlp !== 'undefined') {
+                    compromiseNLP = nlp;
+                    console.log('Compromise NLP initialized');
+                }
+                
+                // Initialize Keyword Extractor
+                if (typeof keyword_extractor !== 'undefined') {
+                    keywordExtractor = keyword_extractor;
+                    console.log('Keyword extractor initialized');
+                }
+                
+                // Initialize Text Processor
+                textProcessor = {
+                    removeAccents: typeof removeAccents !== 'undefined' ? removeAccents : null,
+                    detectLanguage: typeof franc !== 'undefined' ? franc : null,
+                    removeStopwords: typeof sw !== 'undefined' ? sw : null
+                };
+                
+                console.log('NLP models initialization completed');
+                
+            } catch (error) {
+                console.error('Error initializing NLP models:', error);
+            }
+        }
+
+        async function initializeSpeechModels() {
+            try {
+                console.log('Initializing speech models...');
+                
+                // Initialize Speech Recognition
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    speechRecognition = new SpeechRecognition();
+                    speechRecognition.continuous = true;
+                    speechRecognition.interimResults = true;
+                    speechRecognition.lang = 'vi-VN';
+                    console.log('Speech recognition initialized');
+                }
+                
+                // Initialize Speech Synthesis
+                if ('speechSynthesis' in window) {
+                    speechSynthesis = window.speechSynthesis;
+                    console.log('Speech synthesis initialized');
+                }
+                
+                // Initialize Annyang if available
+                if (typeof annyang !== 'undefined') {
+                    console.log('Annyang speech recognition available');
+                }
+                
+            } catch (error) {
+                console.error('Error initializing speech models:', error);
+            }
+        }
+
+        async function initializeFaceAPI() {
+            try {
+                if (typeof faceapi !== 'undefined') {
+                    console.log('Loading Face-API.js models...');
+                    
+                    // Load models from CDN or local path
+                    const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@latest/model';
+                    
+                    await Promise.all([
+                        faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+                        faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+                        faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
+                        faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL),
+                        faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL)
+                    ]);
+                    
+                    faceApiLoaded = true;
+                    console.log('Face-API.js models loaded successfully');
+                } else {
+                    console.warn('Face-API.js not loaded');
+                }
+            } catch (error) {
+                console.error('Error loading Face-API.js:', error);
+            }
+        }
+
+        async function initializeMediaPipe() {
+            try {
+                // Initialize MediaPipe Pose
+                if (typeof Pose !== 'undefined') {
+                    pose = new Pose({
+                        locateFile: (file) => {
+                            return `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`;
+                        }
+                    });
+                    
+                    pose.setOptions({
+                        modelComplexity: 1,
+                        smoothLandmarks: true,
+                        enableSegmentation: false,
+                        smoothSegmentation: true,
+                        minDetectionConfidence: 0.5,
+                        minTrackingConfidence: 0.5
+                    });
+                    
+                    console.log('MediaPipe Pose initialized');
+                }
+                
+                // Initialize MediaPipe FaceMesh
+                if (typeof FaceMesh !== 'undefined') {
+                    faceMesh = new FaceMesh({
+                        locateFile: (file) => {
+                            return `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`;
+                        }
+                    });
+                    
+                    faceMesh.setOptions({
+                        maxNumFaces: 1,
+                        refineLandmarks: true,
+                        minDetectionConfidence: 0.5,
+                        minTrackingConfidence: 0.5
+                    });
+                    
+                    console.log('MediaPipe FaceMesh initialized');
+                }
+                
+                mediaPipeLoaded = true;
+            } catch (error) {
+                console.error('Error initializing MediaPipe:', error);
+            }
+        }
+
+        async function initializeOpenCV() {
+            try {
+                // Wait for OpenCV.js to load
+                if (typeof cv !== 'undefined') {
+                    // OpenCV.js is already loaded
+                    openCvLoaded = true;
+                    console.log('OpenCV.js ready');
+                } else {
+                    // Wait for OpenCV to load asynchronously
+                    const waitForOpenCV = () => {
+                        return new Promise((resolve) => {
+                            const checkOpenCV = () => {
+                                if (typeof cv !== 'undefined' && cv.Mat) {
+                                    openCvLoaded = true;
+                                    console.log('OpenCV.js loaded successfully');
+                                    resolve();
+                                } else {
+                                    setTimeout(checkOpenCV, 100);
+                                }
+                            };
+                            checkOpenCV();
+                        });
+                    };
+                    
+                    await waitForOpenCV();
+                }
+            } catch (error) {
+                console.error('Error initializing OpenCV:', error);
+            }
+        }
+
+        function showAILoadingNotification() {
+            const notification = document.createElement('div');
+            notification.id = 'ai-loading-notification';
+            notification.style.cssText = `
+                position: fixed; top: 20px; left: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white; padding: 1rem 1.5rem; border-radius: 10px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 1000;
+                max-width: 350px; font-size: 0.9rem; line-height: 1.4;
+            `;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                    <div style="width: 16px; height: 16px; border: 2px solid #ffffff; border-top: 2px solid transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 0.5rem;"></div>
+                    <strong>Đang tải AI Models...</strong>
+                </div>
+                <div style="font-size: 0.8rem; opacity: 0.9;">
+                    🤖 Face Detection & Expression Analysis<br>
+                    🏃 Pose Detection & Posture Analysis<br>
+                    👁️ Computer Vision Processing
+                </div>
+            `;
+            
+            // Add CSS animation
+            if (!document.getElementById('ai-animations')) {
+                const style = document.createElement('style');
+                style.id = 'ai-animations';
+                style.textContent = `
+                    @keyframes spin {
+                        0% { transform: rotate(0deg); }
+                        100% { transform: rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            document.body.appendChild(notification);
+            return notification;
+        }
+
+        function hideAILoadingNotification(notification) {
+            if (notification && notification.parentElement) {
+                notification.remove();
+            }
+        }
+
+        function showAIReadyNotification() {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 20px; left: 20px;
+                background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                color: white; padding: 1rem 1.5rem; border-radius: 10px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 1000;
+                max-width: 350px; font-size: 0.9rem; line-height: 1.4;
+            `;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                    <span style="margin-right: 0.5rem; font-size: 1.1rem;">✅</span>
+                    <strong>AI Phân Tích Hành Vi Sẵn Sàng!</strong>
+                </div>
+                <div style="font-size: 0.8rem; opacity: 0.9;">
+                    🎯 Phân tích biểu cảm và cảm xúc thời gian thực<br>
+                    📊 Đánh giá tư thế và ngôn ngữ cơ thể<br>
+                    👀 Theo dõi giao tiếp bằng mắt<br>
+                    💪 Phân tích mức độ tự tin
+                </div>
+                <div style="margin-top: 0.8rem; text-align: right;">
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 0.3rem 0.8rem; border-radius: 5px; cursor: pointer; font-size: 0.8rem;">
+                        Đóng
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 10 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 10000);
+        }
+
+        function setupEventListeners() {
+            // Mode switching
+            modeButtons.forEach(btn => {
+                btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+            });
+
+            // CV Analysis
+            cvUploadSection.addEventListener('click', () => cvAnalysisFile.click());
+            cvAnalysisFile.addEventListener('change', handleCVAnalysisUpload);
+            analyzeCvBtn.addEventListener('click', analyzeCV);
+
+            // Interview CV upload
+            interviewCvUpload.addEventListener('click', () => interviewCvFile.click());
+            interviewCvFile.addEventListener('change', handleInterviewCVUpload);
+
+            // Interview
+            startInterviewBtn.addEventListener('click', startInterview);
+            sendResponse.addEventListener('click', sendInterviewResponse);
+            userResponse.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendInterviewResponse();
+            });
+
+            // Interview controls
+            toggleCameraBtn.addEventListener('click', toggleCamera);
+            stopInterviewBtn.addEventListener('click', stopInterview);
+
+            // Career chat
+            startCareerChat.addEventListener('click', startCareerChatbot);
+            sendCareerQuestion.addEventListener('click', sendCareerMessage);
+            careerQuestion.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendCareerMessage();
+            });
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            // Update buttons
+            modeButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+
+            // Update content
+            modeContents.forEach(content => {
+                content.classList.toggle('active', content.id === `${mode}-mode`);
+            });
+
+            // Special initialization for Holland Test mode
+            if (mode === 'holland') {
+                initializeHollandTest();
+            }
+        }
+
+        // CV Analysis Functions
+        function handleCVAnalysisUpload(event) {
+            const file = event.target.files[0];
+            if (file && validateFile(file)) {
+                uploadedCV = file;
+                cvUploadSection.classList.add('has-file');
+                
+                const isImageFile = file.type.startsWith('image/');
+                const fileTypeText = isImageFile ? 'Hình ảnh CV' : 'Tài liệu CV';
+                
+                document.getElementById('cv-file-name').innerHTML = `
+                    <span style="color: #48bb78;">${file.name}</span>
+                    <br><small style="color: #666;">${fileTypeText} - ${(file.size / 1024).toFixed(1)} KB</small>
+                `;
+                document.getElementById('cv-file-info').style.display = 'block';
+                
+                // Chỉ hiển thị nút phân tích nếu là file hình ảnh
+                if (isImageFile) {
+                    analyzeCvBtn.style.display = 'flex';
+                    analyzeCvBtn.disabled = false;
+                    analyzeCvBtn.innerHTML = `
+                        <span class="material-symbols-outlined">psychology</span>
+                        Phân Tích CV
+                    `;
+                } else {
+                    analyzeCvBtn.style.display = 'flex';
+                    analyzeCvBtn.disabled = true;
+                    analyzeCvBtn.style.opacity = '0.5';
+                    analyzeCvBtn.style.cursor = 'not-allowed';
+                    analyzeCvBtn.innerHTML = `
+                        <span class="material-symbols-outlined">block</span>
+                        Chỉ hỗ trợ phân tích file hình ảnh
+                    `;
+                    
+                    // Thông báo cho người dùng
+                    setTimeout(() => {
+                        alert('Hiện tại chỉ hỗ trợ phân tích CV dạng hình ảnh (JPG, PNG). Vui lòng chọn file hình ảnh của CV!');
+                    }, 100);
+                }
+            }
+        }
+
+        async function analyzeCV() {
+            if (!uploadedCV) {
+                alert('Vui lòng chọn file CV trước khi phân tích!');
+                return;
+            }
+
+            // Kiểm tra file có phải là hình ảnh không
+            if (!uploadedCV.type.startsWith('image/')) {
+                alert('Hiện tại chỉ hỗ trợ phân tích CV dạng hình ảnh (JPG, PNG). Vui lòng chọn file hình ảnh của CV!');
+                return;
+            }
+
+            showLoading(true);
+            
+            try {
+                const cvContent = await readCVContent(uploadedCV);
+                const analysis = await getCVAnalysisFromAI(cvContent);
+                
+                displayCVResults(analysis);
+                showLoading(false);
+            } catch (error) {
+                console.error('Error analyzing CV:', error);
+                alert('Có lỗi xảy ra khi phân tích CV. Vui lòng thử lại!');
+                showLoading(false);
+            }
+        }
+
+        async function getCVAnalysisFromAI(cvContent) {
+            const prompt = `
+            Phân tích CV sau và đưa ra đánh giá chi tiết theo công thức tính điểm cụ thể và định dạng JSON:
+
+            CV Content: ${cvContent}
+
+            CÔNG THỨC TÍNH ĐIỂM CV (Tổng 100 điểm):
+            1. Trình bày & Định dạng (20 điểm): Bố cục, font chữ, màu sắc, độ rõ ràng
+            2. Thông tin cá nhân (15 điểm): Họ tên, liên lạc, ảnh đại diện, thông tin cơ bản
+            3. Kinh nghiệm làm việc (25 điểm): Thời gian, vị trí, mô tả công việc, thành tích
+            4. Học vấn & Chứng chỉ (20 điểm): Bằng cấp, khóa học, chứng chỉ chuyên môn
+            5. Kỹ năng chuyên môn (15 điểm): Kỹ năng cứng, mềm, công nghệ, ngôn ngữ
+            6. Tính phù hợp vị trí (5 điểm): Mức độ phù hợp với các vị trí thông thường
+
+            Vui lòng trả về JSON với cấu trúc sau:
+            {
+                "score": 85,
+                "breakdown": {
+                    "presentation": 18,
+                    "personalInfo": 13,
+                    "experience": 22,
+                    "education": 17,
+                    "skills": 12,
+                    "relevance": 3
+                },
+                "strengths": ["Kinh nghiệm phong phú", "Kỹ năng đa dạng"],
+                "weaknesses": ["Thiếu chứng chỉ", "Mô tả công việc chưa rõ ràng"],
+                "recommendations": ["Bổ sung chứng chỉ chuyên môn", "Chi tiết hóa thành tích"],
+                "rating": "Tốt"
+            }
+
+            Điểm số từ 0-100. Rating: "Xuất sắc" (90-100), "Tốt" (75-89), "Khá" (60-74), "Trung bình" (45-59), "Yếu" (0-44).
+            Hãy đánh giá chi tiết và chính xác dựa trên từng tiêu chí trong công thức.
+            `;
+
+            const response = await fetch(GEMINI_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{
+                            text: prompt
+                        }]
+                    }]
+                })
+            });
+
+            const data = await response.json();
+            const aiResponse = data.candidates[0].content.parts[0].text;
+            
+            try {
+                // Parse JSON from AI response
+                const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
+                if (jsonMatch) {
+                    return JSON.parse(jsonMatch[0]);
+                }
+            } catch (e) {
+                console.error('Error parsing AI response:', e);
+            }
+            
+            // Fallback response với breakdown chi tiết
+            return {
+                score: 75,
+                breakdown: {
+                    presentation: 15,
+                    personalInfo: 12,
+                    experience: 18,
+                    education: 15,
+                    skills: 12,
+                    relevance: 3
+                },
+                strengths: ["CV có cấu trúc rõ ràng", "Thông tin cá nhân đầy đủ"],
+                weaknesses: ["Cần bổ sung thêm chi tiết kinh nghiệm", "Thiếu mô tả kỹ năng cụ thể"],
+                recommendations: ["Thêm portfolio dự án", "Cập nhật kỹ năng mới", "Bổ sung chứng chỉ"],
+                rating: "Khá"
+            };
+        }
+
+        function displayCVResults(analysis) {
+            document.getElementById('cv-score').textContent = analysis.score;
+            
+            // Hiển thị rating với màu sắc phù hợp
+            const ratingElement = document.getElementById('cv-rating');
+            const rating = analysis.rating || getRatingFromScore(analysis.score);
+            ratingElement.textContent = rating;
+            ratingElement.style.backgroundColor = getRatingColor(rating);
+            ratingElement.style.color = '#fff';
+            
+            // Hiển thị breakdown điểm số nếu có
+            if (analysis.breakdown) {
+                document.getElementById('cv-score-breakdown').style.display = 'block';
+                document.getElementById('score-presentation').textContent = `${analysis.breakdown.presentation || 0}/20`;
+                document.getElementById('score-personal').textContent = `${analysis.breakdown.personalInfo || 0}/15`;
+                document.getElementById('score-experience').textContent = `${analysis.breakdown.experience || 0}/25`;
+                document.getElementById('score-education').textContent = `${analysis.breakdown.education || 0}/20`;
+                document.getElementById('score-skills').textContent = `${analysis.breakdown.skills || 0}/15`;
+                document.getElementById('score-relevance').textContent = `${analysis.breakdown.relevance || 0}/5`;
+            }
+            
+            document.getElementById('cv-strengths').innerHTML = analysis.strengths
+                .map(strength => `<p>• ${strength}</p>`).join('');
+            
+            document.getElementById('cv-weaknesses').innerHTML = analysis.weaknesses
+                .map(weakness => `<p>• ${weakness}</p>`).join('');
+            
+            document.getElementById('cv-recommendations').innerHTML = analysis.recommendations
+                .map(rec => `<p>• ${rec}</p>`).join('');
+            
+            cvAnalysisResults.classList.add('active');
+        }
+
+        function getRatingFromScore(score) {
+            if (score >= 90) return 'Xuất sắc';
+            if (score >= 75) return 'Tốt';
+            if (score >= 60) return 'Khá';
+            if (score >= 45) return 'Trung bình';
+            return 'Yếu';
+        }
+
+        function getRatingColor(rating) {
+            switch (rating) {
+                case 'Xuất sắc': return '#28a745';
+                case 'Tốt': return '#48bb78';
+                case 'Khá': return '#ffc107';
+                case 'Trung bình': return '#fd7e14';
+                case 'Yếu': return '#dc3545';
+                default: return '#6c757d';
+            }
+        }
+
+        // Interview Functions
+        function handleInterviewCVUpload(event) {
+            const file = event.target.files[0];
+            if (file && validateFile(file)) {
+                uploadedCV = file;
+                interviewCvUpload.classList.add('has-file');
+                document.getElementById('interview-cv-name').innerHTML = `
+                    <span style="color: #48bb78;">${file.name}</span>
+                    <br><small style="color: #666;">${file.type.startsWith('image/') ? 'Hình ảnh CV' : 'Tài liệu CV'} - ${(file.size / 1024).toFixed(1)} KB</small>
+                `;
+                document.getElementById('interview-cv-info').style.display = 'block';
+            }
+        }
+
+        async function startInterview() {
+            if (!uploadedCV) {
+                alert('Vui lòng tải CV trước khi bắt đầu phỏng vấn!');
+                return;
+            }
+
+            showLoading(true);
+            
+            try {
+                const cvContent = await readCVContent(uploadedCV);
+                const position = document.getElementById('job-position').value;
+                const level = document.getElementById('interview-level').value;
+                const duration = document.getElementById('interview-duration').value;
+
+                interviewSetup.style.display = 'none';
+                interviewChat.classList.add('active');
+                
+                const welcomeMessage = `Xin chào! Tôi là AI Interviewer. Tôi sẽ phỏng vấn bạn cho vị trí ${getPositionName(position)} ở cấp độ ${level}. Cuộc phỏng vấn sẽ kéo dài ${duration} phút. 
+
+💡 **Hướng dẫn sử dụng camera:**
+• Click nút "Bật Camera" để bật camera và phân tích hành vi thời gian thực
+• Đảm bảo bạn ngồi ở nơi có ánh sáng tốt
+• Nhìn thẳng vào camera khi trả lời để có điểm giao tiếp bằng mắt cao
+• Camera sẽ phân tích biểu cảm, tư thế và mức độ tự tin của bạn
+
+Bạn có thể giới thiệu về bản thân không?`;
+                
+                addMessage('ai', welcomeMessage);
+                
+                // Show camera instruction notification
+                setTimeout(() => {
+                    showCameraInstructionNotification();
+                }, 1000);
+                
+                startInterviewTimer(parseInt(duration));
+                interviewStartTime = Date.now();
+                interviewMessages = [];
+                
+                showLoading(false);
+            } catch (error) {
+                console.error('Error starting interview:', error);
+                alert('Có lỗi xảy ra khi bắt đầu phỏng vấn. Vui lòng thử lại!');
+                showLoading(false);
+            }
+        }
+
+        async function sendInterviewResponse() {
+            const response = userResponse.value.trim();
+            if (!response) return;
+
+            addMessage('user', response);
+            interviewMessages.push({ sender: 'user', message: response, timestamp: Date.now() });
+            userResponse.value = '';
+            
+            showLoading(true);
+            
+            try {
+                const aiResponse = await getInterviewResponseFromAI(response);
+                addMessage('ai', aiResponse);
+                interviewMessages.push({ sender: 'ai', message: aiResponse, timestamp: Date.now() });
+                showLoading(false);
+            } catch (error) {
+                console.error('Error getting AI response:', error);
+                const fallbackResponse = 'Xin lỗi, tôi gặp sự cố kỹ thuật. Bạn có thể thử lại không?';
+                addMessage('ai', fallbackResponse);
+                interviewMessages.push({ sender: 'ai', message: fallbackResponse, timestamp: Date.now() });
+                showLoading(false);
+            }
+        }
+
+        function getPositionName(value) {
+            const positions = {
+                'frontend': 'Frontend Developer',
+                'backend': 'Backend Developer', 
+                'fullstack': 'Fullstack Developer',
+                'mobile': 'Mobile Developer',
+                'devops': 'DevOps Engineer',
+                'data': 'Data Scientist',
+                'marketing': 'Marketing Specialist',
+                'design': 'UI/UX Designer',
+                'business': 'Business Analyst',
+                'manager': 'Project Manager'
+            };
+            return positions[value] || value;
+        }
+
+        function addMessage(sender, message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<p>${message}</p>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function startInterviewTimer(duration) {
+            let timeLeft = duration * 60; // Convert to seconds
+            const timerElement = document.getElementById('interview-timer');
+            
+            interviewTimer = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                timeLeft--;
+                
+                if (timeLeft < 0) {
+                    clearInterval(interviewTimer);
+                    alert('Thời gian phỏng vấn đã hết!');
+                    stopInterview();
+                }
+            }, 1000);
+        }
+
+        function stopInterview() {
+            // Stop timer
+            if (interviewTimer) {
+                clearInterval(interviewTimer);
+                interviewTimer = null;
+            }
+
+            // Stop camera
+            stopCamera();
+
+            // Stop behavior analysis
+            stopBehaviorAnalysis();
+
+            // Show results
+            interviewChat.classList.remove('active');
+            interviewResults.classList.add('active');
+
+            // Generate final interview report
+            generateInterviewReport();
+
+            console.log('Interview stopped');
+        }
+
+        function generateInterviewReport() {
+            // Generate behavior breakdown
+            const behaviorBreakdown = document.getElementById('behavior-breakdown');
+            if (behaviorBreakdown) {
+                behaviorBreakdown.innerHTML = `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; color: #667eea;">${Math.round(behaviorScores.eyeContact)}%</div>
+                            <div style="font-size: 0.9rem; color: #666;">Giao tiếp bằng mắt</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; color: #667eea;">${Math.round(behaviorScores.expression)}%</div>
+                            <div style="font-size: 0.9rem; color: #666;">Biểu cảm khuôn mặt</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; color: #667eea;">${Math.round(behaviorScores.posture)}%</div>
+                            <div style="font-size: 0.9rem; color: #666;">Tư thế cơ thể</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                            <div style="font-size: 2rem; font-weight: bold; color: #667eea;">${Math.round(behaviorScores.confidence)}%</div>
+                            <div style="font-size: 0.9rem; color: #666;">Mức độ tự tin</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Generate interview feedback
+            const interviewFeedback = document.getElementById('interview-feedback');
+            if (interviewFeedback) {
+                const avgScore = Math.round((behaviorScores.eyeContact + behaviorScores.expression + behaviorScores.posture + behaviorScores.confidence) / 4);
+                
+                let feedback = '';
+                if (avgScore >= 80) {
+                    feedback = '🎉 Xuất sắc! Bạn thể hiện rất tốt trong cuộc phỏng vấn với khả năng giao tiếp tự tin và chuyên nghiệp.';
+                } else if (avgScore >= 60) {
+                    feedback = '👍 Tốt! Bạn có một cuộc phỏng vấn khá ổn. Hãy cải thiện thêm khả năng giao tiếp bằng mắt và tự tin.';
+                } else if (avgScore >= 40) {
+                    feedback = '⚠️ Trung bình. Bạn cần luyện tập thêm về giao tiếp và thể hiện bản thân trong phỏng vấn.';
+                } else {
+                    feedback = '📈 Cần cải thiện. Hãy luyện tập thêm kỹ năng phỏng vấn và tăng cường sự tự tin.';
+                }
+
+                interviewFeedback.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <div style="font-size: 3rem; font-weight: bold; color: #667eea;">${avgScore}%</div>
+                        <div style="font-size: 1.1rem; margin-bottom: 1rem;">Điểm tổng thể</div>
+                    </div>
+                    <p style="font-size: 1rem; line-height: 1.6; color: #4a5568;">${feedback}</p>
+                    <div style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                        <p><strong>Gợi ý cải thiện:</strong></p>
+                        <ul style="text-align: left; margin-left: 1rem;">
+                            <li>Duy trì giao tiếp bằng mắt tự nhiên</li>
+                            <li>Giữ tư thế ngồi thẳng và tự tin</li>
+                            <li>Thể hiện cảm xúc tích cực qua biểu cảm</li>
+                            <li>Trả lời câu hỏi một cách rõ ràng và logic</li>
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        function restartInterview() {
+            // Reset states
+            interviewResults.classList.remove('active');
+            interviewSetup.style.display = 'block';
+            
+            // Reset behavior scores
+            behaviorScores = {
+                communication: 0,
+                confidence: 0,
+                eyeContact: 0,
+                posture: 0,
+                expression: 0
+            };
+
+            // Clear messages
+            if (chatMessages) {
+                chatMessages.innerHTML = '';
+            }
+
+            console.log('Interview restarted');
+        }
+
+        function downloadReport() {
+            const reportContent = `
+BÁO CÁO PHỎNG VẤN AI
+====================
+
+Thời gian: ${new Date().toLocaleString('vi-VN')}
+
+ĐIỂM SỐ HÀNH VI:
+- Giao tiếp bằng mắt: ${Math.round(behaviorScores.eyeContact)}%
+- Biểu cảm khuôn mặt: ${Math.round(behaviorScores.expression)}%
+- Tư thế cơ thể: ${Math.round(behaviorScores.posture)}%
+- Mức độ tự tin: ${Math.round(behaviorScores.confidence)}%
+
+ĐIỂM TỔNG THỂ: ${Math.round((behaviorScores.eyeContact + behaviorScores.expression + behaviorScores.posture + behaviorScores.confidence) / 4)}%
+
+GỢI Ý CẢI THIỆN:
+- Duy trì giao tiếp bằng mắt tự nhiên
+- Giữ tư thế ngồi thẳng và tự tin
+- Thể hiện cảm xúc tích cực qua biểu cảm
+- Trả lời câu hỏi một cách rõ ràng và logic
+            `;
+
+            const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `interview-report-${new Date().getTime()}.txt`;
+            link.click();
+        }
+
+        function validateFile(file) {
+            const maxSize = 10 * 1024 * 1024; // 10MB
+            const allowedTypes = [
+                'application/pdf',
+                'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'image/jpeg',
+                'image/jpg', 
+                'image/png'
+            ];
+
+            if (file.size > maxSize) {
+                alert('File quá lớn! Vui lòng chọn file nhỏ hơn 10MB.');
+                return false;
+            }
+
+            if (!allowedTypes.includes(file.type)) {
+                alert('Định dạng file không hỗ trợ! Vui lòng chọn file PDF, DOC, DOCX, JPG hoặc PNG.');
+                return false;
+            }
+
+            return true;
+        }
+
+        async function readCVContent(file) {
+            // This is a simplified version - in real implementation you'd use proper file parsing
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (file.type.startsWith('image/')) {
+                        resolve(`[Hình ảnh CV - ${file.name}]`);
+                    } else {
+                        resolve(e.target.result || `[CV Document - ${file.name}]`);
+                    }
+                };
+                
+                if (file.type.startsWith('image/')) {
+                    reader.readAsDataURL(file);
+                } else {
+                    reader.readAsText(file);
+                }
+            });
+        }
+
+        function showLoading(show) {
+            loading.classList.toggle('show', show);
+        }
+
+        // Camera Functions
+        async function toggleCamera() {
+            try {
+                if (cameraStream) {
+                    // Turn off camera
+                    stopCamera();
+                } else {
+                    // Turn on camera
+                    await startCamera();
+                }
+            } catch (error) {
+                console.error('Error toggling camera:', error);
+                alert('Không thể truy cập camera. Vui lòng kiểm tra quyền truy cập camera và thử lại!');
+            }
+        }
+
+        async function startCamera() {
+            try {
+                // Check if browser supports getUserMedia
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('Browser không hỗ trợ truy cập camera');
+                }
+
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        width: { ideal: 640 },
+                        height: { ideal: 480 },
+                        facingMode: 'user'
+                    },
+                    audio: false
+                });
+
+                cameraStream = stream;
+                
+                if (candidateVideo) {
+                    candidateVideo.srcObject = stream;
+                    
+                    // Wait for video to load
+                    candidateVideo.onloadedmetadata = () => {
+                        candidateVideo.play().catch(e => {
+                            console.error('Error playing video:', e);
+                        });
+                    };
+                }
+
+                // Update UI
+                if (toggleCameraBtn) {
+                    toggleCameraBtn.classList.add('active');
+                    toggleCameraBtn.innerHTML = `
+                        <span class="material-symbols-outlined">videocam_off</span>
+                        Tắt Camera
+                    `;
+                }
+
+                if (cameraPanel) {
+                    cameraPanel.classList.add('active');
+                }
+
+                const cameraStatus = document.getElementById('camera-status');
+                if (cameraStatus) {
+                    cameraStatus.textContent = 'Bật';
+                }
+
+                const cameraOverlay = document.getElementById('camera-overlay');
+                if (cameraOverlay) {
+                    cameraOverlay.style.display = 'none';
+                }
+
+                console.log('Camera started successfully');
+                
+                // Start behavior analysis if in interview mode
+                if (currentMode === 'interview') {
+                    startBehaviorAnalysis();
+                }
+
+            } catch (error) {
+                console.error('Error starting camera:', error);
+                
+                let errorMessage = 'Không thể khởi động camera. ';
+                
+                if (error.name === 'NotAllowedError') {
+                    errorMessage += 'Vui lòng cho phép truy cập camera trong trình duyệt và làm mới trang.';
+                } else if (error.name === 'NotFoundError') {
+                    errorMessage += 'Không tìm thấy camera trên thiết bị.';
+                } else if (error.name === 'NotReadableError') {
+                    errorMessage += 'Camera đang được sử dụng bởi ứng dụng khác.';
+                } else if (error.name === 'OverconstrainedError') {
+                    errorMessage += 'Camera không hỗ trợ cấu hình được yêu cầu.';
+                } else {
+                    errorMessage += 'Lỗi: ' + error.message;
+                }
+                
+                alert(errorMessage);
+            }
+        }
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+
+            if (candidateVideo) {
+                candidateVideo.srcObject = null;
+            }
+
+            // Update UI
+            if (toggleCameraBtn) {
+                toggleCameraBtn.classList.remove('active');
+                toggleCameraBtn.innerHTML = `
+                    <span class="material-symbols-outlined">videocam</span>
+                    Bật Camera
+                `;
+            }
+
+            if (cameraPanel) {
+                cameraPanel.classList.remove('active');
+            }
+
+            const cameraStatus = document.getElementById('camera-status');
+            if (cameraStatus) {
+                cameraStatus.textContent = 'Tắt';
+            }
+
+            const cameraOverlay = document.getElementById('camera-overlay');
+            if (cameraOverlay) {
+                cameraOverlay.style.display = 'flex';
+                cameraOverlay.innerHTML = '<span class="material-symbols-outlined" style="font-size: 3rem; opacity: 0.5;">videocam_off</span><p>Camera tắt</p>';
+            }
+
+            // Stop behavior analysis
+            stopBehaviorAnalysis();
+
+            console.log('Camera stopped');
+        }
+
+        function startBehaviorAnalysis() {
+            if (behaviorAnalysisInterval) {
+                clearInterval(behaviorAnalysisInterval);
+            }
+
+            behaviorAnalysisInterval = setInterval(() => {
+                if (cameraStream && candidateVideo) {
+                    analyzeBehaviorFrame();
+                }
+            }, 1000); // Analyze every second
+
+            console.log('Behavior analysis started');
+        }
+
+        function stopBehaviorAnalysis() {
+            if (behaviorAnalysisInterval) {
+                clearInterval(behaviorAnalysisInterval);
+                behaviorAnalysisInterval = null;
+            }
+
+            console.log('Behavior analysis stopped');
+        }
+
+        async function analyzeBehaviorFrame() {
+            try {
+                // This is a simplified behavior analysis
+                // In a real implementation, you would use computer vision libraries
+                
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                
+                canvas.width = candidateVideo.videoWidth;
+                canvas.height = candidateVideo.videoHeight;
+                
+                ctx.drawImage(candidateVideo, 0, 0);
+                
+                // Simulate behavior scores (replace with actual CV analysis)
+                const fakeAnalysis = {
+                    eyeContact: Math.random() * 100,
+                    expression: Math.random() * 100,
+                    posture: Math.random() * 100,
+                    confidence: Math.random() * 100
+                };
+
+                updateBehaviorScores(fakeAnalysis);
+                
+            } catch (error) {
+                console.error('Error analyzing behavior:', error);
+            }
+        }
+
+        function updateBehaviorScores(analysis) {
+            // Update behavior scores
+            if (analysis.eyeContact !== undefined) {
+                behaviorScores.eyeContact = Math.max(0, Math.min(100, analysis.eyeContact));
+            }
+            if (analysis.expression !== undefined) {
+                behaviorScores.expression = Math.max(0, Math.min(100, analysis.expression));
+            }
+            if (analysis.posture !== undefined) {
+                behaviorScores.posture = Math.max(0, Math.min(100, analysis.posture));
+            }
+            if (analysis.confidence !== undefined) {
+                behaviorScores.confidence = Math.max(0, Math.min(100, analysis.confidence));
+            }
+
+            // Update UI if behavior indicators exist
+            updateBehaviorUI();
+        }
+
+        function showCameraInstructionNotification() {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white; padding: 1rem 1.5rem; border-radius: 10px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 1000;
+                max-width: 300px; font-size: 0.9rem; line-height: 1.4;
+            `;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                    <span style="margin-right: 0.5rem; font-size: 1.1rem;">📷</span>
+                    <strong>Bật Camera để Phân Tích</strong>
+                </div>
+                <div style="font-size: 0.8rem; opacity: 0.9; margin-bottom: 0.8rem;">
+                    Click nút "Bật Camera" bên trái để AI phân tích hành vi phỏng vấn của bạn
+                </div>
+                <div style="text-align: right;">
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 0.3rem 0.8rem; border-radius: 5px; cursor: pointer; font-size: 0.8rem;">
+                        Đóng
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 8 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 8000);
+        }
+
+        function updateBehaviorUI() {
+            const realTimeAnalysis = document.getElementById('real-time-analysis');
+            if (realTimeAnalysis) {
+                realTimeAnalysis.innerHTML = `
+                    <div style="background: rgba(255,255,255,0.9); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                        <h4 style="margin: 0 0 0.5rem 0; font-size: 0.9rem;">Phân tích hành vi thời gian thực</h4>
+                        <div style="font-size: 0.8rem;">
+                            <div style="margin-bottom: 0.3rem;">👁️ Giao tiếp bằng mắt: ${Math.round(behaviorScores.eyeContact)}%</div>
+                            <div style="margin-bottom: 0.3rem;">😊 Biểu cảm: ${Math.round(behaviorScores.expression)}%</div>
+                            <div style="margin-bottom: 0.3rem;">🏃 Tư thế: ${Math.round(behaviorScores.posture)}%</div>
+                            <div>💪 Tự tin: ${Math.round(behaviorScores.confidence)}%</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        async function getInterviewResponseFromAI(userResponse) {
+            const prompt = `
+            Bạn là một interviewer chuyên nghiệp. Phản hồi câu trả lời của ứng viên một cách tự nhiên và hỏi câu hỏi tiếp theo phù hợp.
+            
+            Câu trả lời của ứng viên: ${userResponse}
+            
+            Hãy phản hồi ngắn gọn và hỏi câu hỏi tiếp theo liên quan đến công việc, kinh nghiệm hoặc kỹ năng.
+            `;
+
+            const response = await fetch(GEMINI_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{
+                            text: prompt
+                        }]
+                    }]
+                })
+            });
+
+            const data = await response.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+
+        // Holland Test Functions
+        function initializeHollandTest() {
+            // Reset state
+            currentQuestion = 0;
+            hollandAnswers = [];
+            personalityType = null;
+            
+            // Hide results and show questions
+            if (testResults) {
+                testResults.classList.remove('active');
+            }
+            if (hollandQuestionsDiv) {
+                hollandQuestionsDiv.style.display = 'block';
+            }
+            if (careerChat) {
+                careerChat.classList.remove('active');
+            }
+            
+            // Generate questions
+            generateHollandQuestions();
+            
+            // Reset progress bar
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) {
+                progressBar.style.width = '10%'; // Start with 10% to show some progress
+            }
+            
+            // Show first question
+            setTimeout(() => {
+                showQuestion(0);
+                updateProgress();
+            }, 100);
+        }
+
+        function generateHollandQuestions() {
+            const questionsContainer = hollandQuestionsDiv;
+            questionsContainer.innerHTML = '';
+
+            hollandQuestions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = `question-card ${index === 0 ? 'active' : ''}`;
+                questionCard.innerHTML = `
+                    <div class="question-number">Câu hỏi ${index + 1}/${hollandQuestions.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="answer-options">
+                        ${question.answers.map((answer, answerIndex) => `
+                            <div class="answer-option" data-score="${answer.score}" data-type="${question.type}">
+                                ${answer.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsContainer.appendChild(questionCard);
+            });
+
+            // Add navigation
+            const navigation = document.createElement('div');
+            navigation.className = 'test-navigation';
+            navigation.innerHTML = `
+                <button class="nav-btn secondary" id="prev-question" disabled>Câu trước</button>
+                <button class="nav-btn primary" id="next-question" disabled>Câu tiếp</button>
+            `;
+            questionsContainer.appendChild(navigation);
+
+            setupQuestionNavigation();
+        }
+
+        function setupQuestionNavigation() {
+            const prevBtn = document.getElementById('prev-question');
+            const nextBtn = document.getElementById('next-question');
+            
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('answer-option')) {
+                    // Remove previous selections
+                    e.target.parentElement.querySelectorAll('.answer-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Select current option
+                    e.target.classList.add('selected');
+                    
+                    // Save answer
+                    hollandAnswers[currentQuestion] = {
+                        type: e.target.dataset.type,
+                        score: parseInt(e.target.dataset.score)
+                    };
+                    
+                    // Enable next button
+                    nextBtn.disabled = false;
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentQuestion < hollandQuestions.length - 1) {
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                    updateProgress();
+                } else {
+                    calculateHollandResults();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    showQuestion(currentQuestion);
+                    updateProgress();
+                }
+            });
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question-card').forEach((card, i) => {
+                card.classList.toggle('active', i === index);
+            });
+
+            const prevBtn = document.getElementById('prev-question');
+            const nextBtn = document.getElementById('next-question');
+            
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = !hollandAnswers[index];
+            nextBtn.textContent = index === hollandQuestions.length - 1 ? 'Hoàn thành' : 'Câu tiếp';
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / hollandQuestions.length) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) {
+                progressBar.style.width = `${progress}%`;
+            }
+        }
+
+        function calculateHollandResults() {
+            const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+            
+            hollandAnswers.forEach(answer => {
+                if (answer) {
+                    scores[answer.type] += answer.score;
+                }
+            });
+
+            const maxScore = Math.max(...Object.values(scores));
+            personalityType = Object.keys(scores).find(key => scores[key] === maxScore);
+            
+            displayHollandResults(personalityType, scores);
+        }
+
+        function displayHollandResults(type, scores) {
+            const typeInfo = hollandTypes[type];
+            
+            if (!typeInfo) {
+                console.error('Holland type not found:', type);
+                return;
+            }
+            
+            const personalityTypeEl = document.getElementById('personality-type');
+            const personalityDescEl = document.getElementById('personality-description');
+            const suggestedCareersEl = document.getElementById('suggested-careers');
+            
+            if (personalityTypeEl) personalityTypeEl.textContent = typeInfo.name;
+            if (personalityDescEl) personalityDescEl.textContent = typeInfo.description;
+            
+            if (suggestedCareersEl && typeInfo.careers) {
+                const careersHtml = typeInfo.careers.map(career => 
+                    `<span style="background: #e0e7ff; color: #3730a3; padding: 0.5rem 1rem; border-radius: 20px; margin: 0.25rem; display: inline-block;">${career}</span>`
+                ).join('');
+                suggestedCareersEl.innerHTML = careersHtml;
+            }
+            
+            if (hollandQuestionsDiv) hollandQuestionsDiv.style.display = 'none';
+            if (testResults) testResults.classList.add('active');
+        }        // Career Chat Functions
+        async function startCareerChatbot() {
+            // Load career data if not loaded
+            if (!isDataLoaded) {
+                await loadCareerData();
+            }
+            
+            careerChat.classList.add('active');
+            
+            let welcomeMessage = `Xin chào! Tôi là AI Career Coach. `;
+            
+            if (personalityType && hollandTypes[personalityType]) {
+                welcomeMessage += `Dựa trên kết quả test Holland của bạn (${hollandTypes[personalityType].name}), tôi có thể tư vấn về:
+
+• Nghề nghiệp phù hợp với tính cách của bạn
+• Lộ trình phát triển sự nghiệp chi tiết
+• Kỹ năng cần học thêm
+• Cơ hội việc làm và mức lương`;
+            } else {
+                welcomeMessage += `Tôi có thể tư vấn về:
+
+• Nghề nghiệp và lộ trình sự nghiệp
+• Kỹ năng cần phát triển
+• Cơ hội việc làm và mức lương
+• Định hướng nghề nghiệp phù hợp`;
+            }
+            
+            welcomeMessage += `
+
+Tôi có dữ liệu về ${Object.keys(careerData).length || 'nhiều'} ngành nghề và ${Object.keys(roadmapData).length || 'nhiều'} lộ trình phát triển nghề nghiệp.
+
+Bạn muốn tư vấn về điều gì?`;
+            
+            addCareerMessage('ai', welcomeMessage);
+        }
+
+        // Load all career data
+        async function loadCareerData() {
+            try {
+                showLoading(true);
+                
+                // Load career categories
+                const careerFiles = [
+                    'nghề nghiệp công nghệ.json',
+                    'nghề nghiệp y tế.json',
+                    'nghề nghiệp tài chính ngân hàng.json',
+                    'nghề nghiệp giáo dục.json',
+                    'nghề nghiệp kỹ thuật xây dựng.json',
+                    'nghề nghiệp kinh doanh.json',
+                    'nghề nghiệp thiết kế.json',
+                    'nghề nghiệp truyền thông marketing.json',
+                    'nghề nghiệp nông nghiệp thủy sản.json',
+                    'nghề nghiệp vận tải logistics.json',
+                    'nghề nghiệp năng lượng điện lực.json',
+                    'nghề nghiệp công nghiệp sản xuất.json',
+                    'nghề nghiệp bán lẻ thương mại.json',
+                    'nghề nghiệp dịch vụ du lịch.json',
+                    'nghề nghiệp làm đẹp thẩm mỹ.json',
+                    'nghề nghiệp thể thao giải trí.json',
+                    'nghề nghiệp nghệ thuật văn hóa.json',
+                    'nghề nghiệp bảo vệ an ninh.json',
+                    'nghề nghiệp pháp lý luật.json'
+                ];
+
+                // Load roadmap files
+                const roadmapFiles = [
+                    'lộ trình frontend developer.json',
+                    'lộ trình backend developer.json',
+                    'lộ trình data scientist.json',
+                    'lộ trình ui ux designer.json',
+                    'lộ trình digital marketing.json',
+                    'lộ trình bác sĩ.json',
+                    'lộ trình kỹ sư xây dựng.json',
+                    'lộ trình kế toán.json',
+                    'lộ trình luật sư.json',
+                    'lộ trình giáo viên.json',
+                    'lộ trình điều dưỡng.json',
+                    'lộ trình nhân sự hr.json',
+                    'lộ trình kiến trúc sư.json',
+                    'lộ trình tài chính ngân hàng.json',
+                    'lộ trình báo chí truyền thông.json'
+                ];
+
+                // Load career data
+                const careerPromises = careerFiles.map(async (file) => {
+                    try {
+                        const response = await fetch(`Data/tư vấn nghề nghiệp/ngành nghề/${file}`);
+                        if (response.ok) {
+                            const data = await response.json();
+                            return { file, data };
+                        }
+                    } catch (error) {
+                        console.warn(`Failed to load career file: ${file}`, error);
+                    }
+                    return null;
+                });
+
+                // Load roadmap data
+                const roadmapPromises = roadmapFiles.map(async (file) => {
+                    try {
+                        const response = await fetch(`Data/tư vấn nghề nghiệp/RoadMap/${file}`);
+                        if (response.ok) {
+                            const data = await response.json();
+                            return { file, data };
+                        }
+                    } catch (error) {
+                        console.warn(`Failed to load roadmap file: ${file}`, error);
+                    }
+                    return null;
+                });
+
+                // Wait for all data to load
+                const [careerResults, roadmapResults] = await Promise.all([
+                    Promise.all(careerPromises),
+                    Promise.all(roadmapPromises)
+                ]);
+
+                // Process career data
+                careerResults.forEach(result => {
+                    if (result && result.data) {
+                        Object.assign(careerData, result.data);
+                    }
+                });
+
+                // Process roadmap data
+                roadmapResults.forEach(result => {
+                    if (result && result.data) {
+                        const fileName = result.file.replace('.json', '').replace('lộ trình ', '');
+                        roadmapData[fileName] = result.data;
+                    }
+                });
+
+                isDataLoaded = true;
+                console.log('Career data loaded:', Object.keys(careerData).length, 'categories');
+                console.log('Roadmap data loaded:', Object.keys(roadmapData).length, 'roadmaps');
+                
+                showLoading(false);
+            } catch (error) {
+                console.error('Error loading career data:', error);
+                showLoading(false);
+            }
+        }
+
+        // Load behavior analysis data
+        async function loadBehaviorData() {
+            try {
+                // Initialize behavior data with default values
+                behaviorData = {
+                    expressionPatterns: {},
+                    postureIndicators: {},
+                    eyeContactMetrics: {},
+                    confidenceMarkers: {}
+                };
+                
+                console.log('Behavior data initialized');
+            } catch (error) {
+                console.error('Error loading behavior data:', error);
+            }
+        }
+
+        // Get career recommendations based on Holland type
+        function getCareerRecommendations(hollandType) {
+            const recommendations = [];
+            
+            // Search through all career data for matching Holland types
+            Object.keys(careerData).forEach(category => {
+                const categoryData = careerData[category];
+                Object.keys(categoryData).forEach(jobKey => {
+                    const job = categoryData[jobKey];
+                    if (job.kiểu_holland && job.kiểu_holland.includes(hollandType)) {
+                        recommendations.push({
+                            name: job.tên,
+                            description: job.mô_tả,
+                            salary: job.mức_lương,
+                            skills: job.kỹ_năng_cần_thiết,
+                            category: category
+                        });
+                    }
+                });
+            });
+            
+            return recommendations;
+        }
+
+        // Find roadmap for a specific career
+        function findRoadmapForCareer(careerName) {
+            const normalizedCareerName = careerName.toLowerCase();
+            
+            // Direct match
+            const directMatch = Object.keys(roadmapData).find(key => 
+                key.toLowerCase().includes(normalizedCareerName) ||
+                normalizedCareerName.includes(key.toLowerCase())
+            );
+            
+            if (directMatch) {
+                return roadmapData[directMatch];
+            }
+            
+            // Search by title
+            const titleMatch = Object.keys(roadmapData).find(key => {
+                const roadmap = roadmapData[key];
+                return roadmap.title && roadmap.title.toLowerCase().includes(normalizedCareerName);
+            });
+            
+            if (titleMatch) {
+                return roadmapData[titleMatch];
+            }
+            
+            return null;
+        }
+
+        function addCareerMessage(sender, message) {
+            if (!careerChatMessages) {
+                console.error('Career chat messages container not found');
+                return;
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<p>${message}</p>`;
+            careerChatMessages.appendChild(messageDiv);
+            careerChatMessages.scrollTop = careerChatMessages.scrollHeight;
+        }
+
+        async function sendCareerMessage() {
+            const question = careerQuestion.value.trim();
+            if (!question) return;
+
+            addCareerMessage('user', question);
+            careerQuestion.value = '';
+            
+            showLoading(true);
+            
+            try {
+                // Check if user is asking for specific roadmap
+                const roadmapRequest = checkForRoadmapRequest(question);
+                
+                if (roadmapRequest) {
+                    const roadmapResponse = generateRoadmapResponse(roadmapRequest);
+                    addCareerMessage('ai', roadmapResponse);
+                } else {
+                    const response = await getCareerAdviceFromAI(question);
+                    addCareerMessage('ai', response);
+                }
+                
+                showLoading(false);
+            } catch (error) {
+                console.error('Error getting career advice:', error);
+                addCareerMessage('ai', 'Xin lỗi, tôi gặp sự cố kỹ thuật. Bạn có thể thử lại không?');
+                showLoading(false);
+            }
+        }
+
+        // Check if user is asking for a specific roadmap
+        function checkForRoadmapRequest(question) {
+            const lowerQuestion = question.toLowerCase();
+            const roadmapKeywords = ['lộ trình', 'roadmap', 'học', 'phát triển', 'trở thành'];
+            
+            if (roadmapKeywords.some(keyword => lowerQuestion.includes(keyword))) {
+                // Find mentioned career
+                for (const key of Object.keys(roadmapData)) {
+                    if (lowerQuestion.includes(key.toLowerCase()) || 
+                        lowerQuestion.includes(roadmapData[key].title?.toLowerCase())) {
+                        return key;
+                    }
+                }
+                
+                // Check career data for mentioned jobs
+                for (const category of Object.keys(careerData)) {
+                    const categoryData = careerData[category];
+                    for (const jobKey of Object.keys(categoryData)) {
+                        const job = categoryData[jobKey];
+                        if (lowerQuestion.includes(job.tên?.toLowerCase())) {
+                            return findRoadmapForCareer(job.tên);
+                        }
+                    }
+                }
+            }
+            
+            return null;
+        }
+
+        // Generate detailed roadmap response
+        function generateRoadmapResponse(roadmapKey) {
+            const roadmap = typeof roadmapKey === 'string' ? roadmapData[roadmapKey] : roadmapKey;
+            
+            if (!roadmap) {
+                return "Xin lỗi, tôi chưa có lộ trình chi tiết cho nghề nghiệp này. Bạn có thể hỏi về nghề nghiệp khác hoặc tôi có thể tư vấn chung về cách phát triển trong lĩnh vực này.";
+            }
+
+            let response = `## 📚 ${roadmap.title}\n\n`;
+            response += `**Thời gian:** ${roadmap.duration}\n`;
+            response += `**Độ khó:** ${roadmap.difficulty}\n\n`;
+            response += `${roadmap.overview || roadmap.description}\n\n`;
+
+            if (roadmap.phases && roadmap.phases.length > 0) {
+                response += `### 🎯 Các giai đoạn học tập:\n\n`;
+                
+                roadmap.phases.forEach((phase, index) => {
+                    response += `**${phase.phase || phase.title || `Giai đoạn ${index + 1}`}** (${phase.duration})\n`;
+                    response += `${phase.description}\n\n`;
+                    
+                    if (phase.skills && phase.skills.length > 0) {
+                        response += `Kỹ năng cần học:\n`;
+                        phase.skills.slice(0, 3).forEach(skill => {
+                            response += `• ${skill.name || skill.skill}: ${skill.timeEstimate || skill.timeToLearn || '2-4 tuần'}\n`;
+                        });
+                        response += `\n`;
+                    }
+                });
+            }
+
+            if (roadmap.careerPaths && roadmap.careerPaths.length > 0) {
+                response += `### 💰 Cơ hội nghề nghiệp:\n\n`;
+                roadmap.careerPaths.forEach(path => {
+                    response += `• **${path.position}**: ${path.salaryRange}\n`;
+                    response += `  ${path.description}\n\n`;
+                });
+            }
+
+            if (roadmap.tips && roadmap.tips.length > 0) {
+                response += `### 💡 Lời khuyên:\n\n`;
+                roadmap.tips.slice(0, 3).forEach(tip => {
+                    response += `• ${tip}\n`;
+                });
+                response += `\n`;
+            }
+
+            response += `Bạn có muốn tôi giải thích chi tiết về giai đoạn nào không?`;
+
+            return response;
+        }
+
+        async function getCareerAdviceFromAI(question) {
+            // Step 1: Perform comprehensive NLP analysis on user question
+            const nlpAnalysis = await performNLPAnalysis(question);
+            
+            // Display NLP analysis results in UI
+            displayNLPAnalysisResults(nlpAnalysis);
+            
+            // Get career recommendations based on Holland type
+            const recommendations = getCareerRecommendations(personalityType);
+            const roadmapInfo = recommendations.map(career => {
+                const roadmap = findRoadmapForCareer(career.name);
+                return { career, roadmap };
+            }).filter(item => item.roadmap);
+
+            // Step 2: Enhanced prompt with NLP insights
+            const prompt = `
+            Bạn là một chuyên gia tư vấn nghề nghiệp với dữ liệu cập nhật về thị trường lao động Việt Nam.
+            
+            PHÂN TÍCH NLP CỦA CÂU HỎI:
+            - Cảm xúc: ${nlpAnalysis.sentiment.label} (${nlpAnalysis.sentiment.score.toFixed(2)})
+            - Ý định: ${nlpAnalysis.intent.category} (${nlpAnalysis.intent.confidence.toFixed(2)})
+            - Từ khóa chính: ${nlpAnalysis.keywords.join(', ')}
+            - Chủ đề: ${nlpAnalysis.topics.join(', ')}
+            - Ngôn ngữ: ${nlpAnalysis.language}
+            - Độ phức tạp: ${nlpAnalysis.complexity}
+            
+            Thông tin người dùng:
+            - Tính cách Holland: ${hollandTypes[personalityType].name} (${personalityType})
+            - Mô tả: ${hollandTypes[personalityType].description}
+            
+            Nghề nghiệp phù hợp với tính cách này:
+            ${recommendations.slice(0, 10).map(career => `
+            - ${career.name}: ${career.description}
+              Mức lương: ${career.salary ? Object.values(career.salary).join(' → ') : 'Liên hệ'}
+              Kỹ năng: ${career.skills ? career.skills.slice(0, 5).join(', ') : 'Đang cập nhật'}
+            `).join('')}
+            
+            Lộ trình phát triển có sẵn:
+            ${roadmapInfo.slice(0, 5).map(item => `
+            - ${item.career.name}: ${item.roadmap.duration} (${item.roadmap.difficulty})
+              Giai đoạn: ${item.roadmap.phases ? item.roadmap.phases.length : 0} bước
+            `).join('')}
+            
+            Câu hỏi gốc: ${question}
+            Câu hỏi đã xử lý: ${nlpAnalysis.processedQuestion}
+            
+            Hãy tư vấn chi tiết và cụ thể dựa trên:
+            1. Phân tích NLP để hiểu rõ cảm xúc và ý định của người dùng
+            2. Dữ liệu nghề nghiệp phù hợp với tính cách Holland
+            3. Lộ trình phát triển cụ thể nếu có
+            4. Mức lương và cơ hội nghề nghiệp thực tế
+            5. Kỹ năng cần thiết và cách phát triển
+            
+            ${nlpAnalysis.sentiment.label === 'negative' ? 'Lưu ý: Người dùng có vẻ lo lắng hoặc tiêu cực, hãy động viên và khuyến khích.' : ''}
+            ${nlpAnalysis.intent.category === 'urgent' ? 'Lưu ý: Câu hỏi có tính chất cấp bách, hãy ưu tiên trả lời nhanh và cụ thể.' : ''}
+            
+            Đưa ra lời khuyên thực tế, khuyến khích và có thể thực hiện được.
+            `;
+
+            const response = await fetch(GEMINI_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{
+                            text: prompt
+                        }]
+                    }]
+                })
+            });
+
+            const data = await response.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+
+        // Comprehensive NLP Analysis Function
+        async function performNLPAnalysis(text) {
+            const analysis = {
+                sentiment: { label: 'neutral', score: 0 },
+                keywords: [],
+                topics: [],
+                intent: { category: 'general', confidence: 0 },
+                language: 'vi',
+                complexity: 'medium',
+                processedQuestion: text,
+                entities: []
+            };
+
+            try {
+                // 1. Sentiment Analysis
+                if (sentimentAnalyzer) {
+                    const sentimentResult = sentimentAnalyzer.analyze(text);
+                    analysis.sentiment = {
+                        label: sentimentResult.score > 0 ? 'positive' : 
+                               sentimentResult.score < 0 ? 'negative' : 'neutral',
+                        score: sentimentResult.score,
+                        comparative: sentimentResult.comparative
+                    };
+                }
+
+                // 2. Keyword Extraction
+                if (keywordExtractor && typeof keywordExtractor.extract === 'function') {
+                    try {
+                        const keywords = keywordExtractor.extract(text, {
+                            language: 'vietnamese',
+                            remove_digits: true,
+                            return_changed_case: true,
+                            remove_duplicates: true
+                        });
+                        analysis.keywords = keywords.slice(0, 10);
+                    } catch (error) {
+                        console.warn('Keyword extraction fallback');
+                        analysis.keywords = extractKeywordsManually(text);
+                    }
+                } else {
+                    analysis.keywords = extractKeywordsManually(text);
+                }
+
+                // 3. Language Detection
+                if (textProcessor && textProcessor.detectLanguage) {
+                    try {
+                        const detectedLang = textProcessor.detectLanguage(text);
+                        analysis.language = detectedLang === 'vie' ? 'vi' : detectedLang;
+                    } catch (error) {
+                        analysis.language = 'vi'; // Default to Vietnamese
+                    }
+                }
+
+                // 4. Intent Detection
+                analysis.intent = detectIntent(text, analysis.keywords);
+
+                // 5. Topic Analysis with Compromise NLP
+                if (compromiseNLP) {
+                    try {
+                        const doc = compromiseNLP(text);
+                        analysis.topics = doc.topics().out('array').slice(0, 5);
+                        
+                        // Extract entities
+                        analysis.entities = [
+                            ...doc.people().out('array'),
+                            ...doc.places().out('array'),
+                            ...doc.organizations().out('array')
+                        ];
+                    } catch (error) {
+                        console.warn('Compromise NLP analysis error:', error);
+                    }
+                }
+
+                // 6. Text Processing and Cleaning
+                analysis.processedQuestion = processTextForAI(text);
+
+                // 7. Complexity Analysis
+                analysis.complexity = analyzeTextComplexity(text);
+
+                console.log('NLP Analysis completed:', analysis);
+                return analysis;
+
+            } catch (error) {
+                console.error('Error in NLP analysis:', error);
+                return analysis; // Return default analysis
+            }
+        }
+
+        // Manual keyword extraction fallback
+        function extractKeywordsManually(text) {
+            const words = text.toLowerCase()
+                .replace(/[^\w\s\u00C0-\u1EF9]/g, '') // Remove special chars, keep Vietnamese
+                .split(/\s+/)
+                .filter(word => word.length > 2);
+            
+            const stopWords = ['của', 'và', 'có', 'là', 'trong', 'được', 'với', 'cho', 'từ', 'về', 'theo', 'như', 'để', 'khi', 'này', 'đó', 'các', 'một', 'những', 'tôi', 'bạn', 'anh', 'chị'];
+            
+            const wordFreq = words
+                .filter(word => !stopWords.includes(word))
+                .reduce((acc, word) => {
+                    acc[word] = (acc[word] || 0) + 1;
+                    return acc;
+                }, {});
+            
+            // Convert to array and sort by frequency
+            return Object.entries(wordFreq)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 10)
+                .map(([word]) => word);
+        }
+
+        // Intent Detection
+        function detectIntent(text, keywords) {
+            const intentPatterns = {
+                salary: ['lương', 'tiền', 'thu nhập', 'bao nhiêu', 'mức lương'],
+                career_change: ['chuyển nghề', 'đổi nghề', 'chuyển ngành', 'career change'],
+                education: ['học', 'trường', 'bằng cấp', 'chứng chỉ', 'khoá học'],
+                skills: ['kỹ năng', 'skill', 'năng lực', 'khả năng'],
+                job_search: ['tìm việc', 'ứng tuyển', 'phỏng vấn', 'cv'],
+                future: ['tương lai', 'triển vọng', 'phát triển', 'thăng tiến'],
+                urgent: ['gấp', 'cần gấp', 'nhanh', 'khẩn cấp', 'ngay'],
+                general: ['tư vấn', 'giúp', 'hỏi', 'cho biết']
+            };
+
+            let maxConfidence = 0;
+            let detectedIntent = 'general';
+
+            for (const [intent, patterns] of Object.entries(intentPatterns)) {
+                const matches = patterns.filter(pattern => 
+                    text.toLowerCase().includes(pattern) || 
+                    keywords.some(keyword => keyword.includes(pattern))
+                );
+                
+                const confidence = matches.length / patterns.length;
+                if (confidence > maxConfidence) {
+                    maxConfidence = confidence;
+                    detectedIntent = intent;
+                }
+            }
+
+            return {
+                category: detectedIntent,
+                confidence: maxConfidence
+            };
+        }
+
+        // Text processing for AI
+        function processTextForAI(text) {
+            // Remove excessive whitespace and normalize
+            let processed = text.trim().replace(/\s+/g, ' ');
+            
+            // Remove accents if needed (optional)
+            if (textProcessor && textProcessor.removeAccents) {
+                // Keep original with accents for better Vietnamese processing
+            }
+            
+            // Add context markers for better AI understanding
+            processed = processed.replace(/\?+/g, '?').replace(/!+/g, '!');
+            
+            return processed;
+        }
+
+        // Text complexity analysis
+        function analyzeTextComplexity(text) {
+            const words = text.split(/\s+/);
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+            
+            const avgWordsPerSentence = words.length / sentences.length;
+            const avgWordLength = words.reduce((sum, word) => sum + word.length, 0) / words.length;
+            
+            if (avgWordsPerSentence > 15 || avgWordLength > 6) return 'high';
+            if (avgWordsPerSentence > 10 || avgWordLength > 4) return 'medium';
+            return 'low';
+        }
+
+        // Display NLP Analysis Results in UI
+        function displayNLPAnalysisResults(analysis) {
+            // Create or update NLP analysis display
+            let nlpDisplay = document.getElementById('nlp-analysis-display');
+            if (!nlpDisplay) {
+                nlpDisplay = document.createElement('div');
+                nlpDisplay.id = 'nlp-analysis-display';
+                nlpDisplay.style.cssText = `
+                    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 10px;
+                    margin: 1rem 0;
+                    font-size: 0.85rem;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                `;
+                
+                // Insert before chat messages
+                const careerChat = document.getElementById('careerChatMessages');
+                if (careerChat) {
+                    careerChat.parentNode.insertBefore(nlpDisplay, careerChat);
+                }
+            }
+
+            const sentimentColor = analysis.sentiment.label === 'positive' ? '#4ade80' : 
+                                  analysis.sentiment.label === 'negative' ? '#f87171' : '#fbbf24';
+
+            nlpDisplay.innerHTML = `
+                <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                    <span style="margin-right: 0.5rem; font-size: 1.1rem;">✅</span>
+                    <strong>Phân Tích NLP Hoàn Tất!</strong>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 5px;">
+                        <strong>🎭 Cảm xúc:</strong><br>
+                        <span style="color: ${sentimentColor};">${analysis.sentiment.label}</span> 
+                        (${(analysis.sentiment.score || 0).toFixed(2)})
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 5px;">
+                        <strong>🎯 Ý định:</strong><br>
+                        ${analysis.intent.category} (${(analysis.intent.confidence * 100).toFixed(0)}%)
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 5px;">
+                        <strong>🔑 Từ khóa:</strong><br>
+                        ${analysis.keywords.slice(0, 3).join(', ') || 'Đang phân tích...'}
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 5px;">
+                        <strong>📊 Độ phức tạp:</strong><br>
+                        ${analysis.complexity === 'high' ? 'Cao' : analysis.complexity === 'medium' ? 'Trung bình' : 'Thấp'}
+                    </div>
+                </div>
+                ${analysis.topics.length > 0 ? `
+                <div style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.9;">
+                    <strong>📝 Chủ đề:</strong> ${analysis.topics.join(', ')}
+                </div>
+                ` : ''}
+            `;
+
+            // Auto hide after 8 seconds
+            setTimeout(() => {
+                if (nlpDisplay) {
+                    nlpDisplay.style.opacity = '0.6';
+                    nlpDisplay.style.transform = 'scale(0.95)';
+                    nlpDisplay.style.transition = 'all 0.3s ease';
+                }
+            }, 8000);
+        }
+
+        // Score change notification and AI integration improvements
+        let lastNotifiedScore = 0;
+        let scoreHistory = [];
+
+        function checkForSignificantScoreChanges(newScore) {
+            const scoreDiff = Math.abs(newScore - lastNotifiedScore);
+            
+            // Show notification for significant changes (10+ points)
+            if (scoreDiff >= 10 && lastNotifiedScore > 0) {
+                showScoreChangeNotification(newScore, lastNotifiedScore);
+                lastNotifiedScore = newScore;
+            } else if (lastNotifiedScore === 0) {
+                lastNotifiedScore = newScore;
+            }
+            
+            // Keep score history for trend analysis
+            scoreHistory.push({
+                score: newScore,
+                timestamp: Date.now()
+            });
+            
+            // Keep only last 50 scores
+            if (scoreHistory.length > 50) {
+                scoreHistory.shift();
+            }
+        }
+
+        function showScoreChangeNotification(newScore, oldScore) {
+            const isImprovement = newScore > oldScore;
+            const change = Math.abs(newScore - oldScore);
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: ${isImprovement ? 'linear-gradient(135deg, #10b981, #059669)' : 'linear-gradient(135deg, #f59e0b, #d97706)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-size: 0.9rem;
+                min-width: 250px;
+                animation: slideInRight 0.3s ease-out;
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                    <span style="font-size: 1.2rem; margin-right: 0.5rem;">
+                        ${isImprovement ? '📈' : '📉'}
+                    </span>
+                    <strong>${isImprovement ? 'Cải thiện!' : 'Chú ý!'}</strong>
+                </div>
+                <div style="font-size: 0.85rem;">
+                    Điểm hành vi ${isImprovement ? 'tăng' : 'giảm'} ${change} điểm<br>
+                    <span style="opacity: 0.9;">${oldScore} → ${newScore}</span>
+                </div>
+            `;
+            
+            // Add animation styles if not exists
+            if (!document.getElementById('score-animations')) {
+                const style = document.createElement('style');
+                style.id = 'score-animations';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideInRight 0.3s ease-out reverse';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // Enhanced AI analysis integration
+        async function enhancedAnalyzeBehaviorFrame() {
+            if (!candidateVideo || !candidateVideo.srcObject) {
+                return;
+            }
+
+            const currentTime = Date.now();
+            // Limit analysis frequency to avoid performance issues
+            if (currentTime - lastAnalysisTime < 800) {
+                return;
+            }
+            lastAnalysisTime = currentTime;
+
+            try {
+                // Perform AI analysis and get real results
+                const analysisResults = await performAIAnalysis();
+                
+                if (analysisResults) {
+                    // Update behavior scores based on actual AI analysis
+                    updateBehaviorScoresFromAI(analysisResults);
+                    
+                    // Calculate and update overall score
+                    const overallScore = calculateWeightedBehaviorScore();
+                    
+                    // Check for significant changes
+                    checkForSignificantScoreChanges(overallScore);
+                    
+                    console.log('AI Analysis Results:', {
+                        eyeContact: behaviorScores.eyeContact.toFixed(1),
+                        confidence: behaviorScores.confidence.toFixed(1),
+                        posture: behaviorScores.posture.toFixed(1),
+                        expression: behaviorScores.expression.toFixed(1),
+                        overall: overallScore
+                    });
+                }
+                
+            } catch (error) {
+                console.warn('Enhanced AI analysis error:', error);
+                // Fallback to simulated analysis
+                fallbackAnalysis();
+            }
+        }
+
+        function updateBehaviorScoresFromAI(analysisResults) {
+            // Update scores based on actual AI analysis results
+            if (analysisResults.eyeContact !== undefined) {
+                behaviorScores.eyeContact = Math.max(0, Math.min(100, analysisResults.eyeContact));
+            }
+            
+            if (analysisResults.confidence !== undefined) {
+                behaviorScores.confidence = Math.max(0, Math.min(100, analysisResults.confidence));
+            }
+            
+            if (analysisResults.posture !== undefined) {
+                behaviorScores.posture = Math.max(0, Math.min(100, analysisResults.posture));
+            }
+            
+            // Combine expression analysis from different models
+            if (analysisResults.expressions && analysisResults.expressions.length > 0) {
+                const avgExpression = analysisResults.expressions.reduce((sum, exp) => {
+                    // Convert emotion confidence to score
+                    const positiveEmotions = ['happy', 'surprised'];
+                    const neutralEmotions = ['neutral'];
+                    
+                    if (positiveEmotions.includes(exp.expression)) {
+                        return sum + (exp.confidence * 100);
+                    } else if (neutralEmotions.includes(exp.expression)) {
+                        return sum + (exp.confidence * 70);
+                    } else {
+                        return sum + (exp.confidence * 40);
+                    }
+                }, 0) / analysisResults.expressions.length;
+                
+                behaviorScores.expression = Math.max(0, Math.min(100, avgExpression));
+            }
+            
+            // Update communication score based on engagement
+            if (analysisResults.engagement !== undefined) {
+                behaviorScores.communication = Math.max(0, Math.min(100, analysisResults.engagement));
+            }
+        }
+
+        // Override the original analyzeBehaviorFrame to use enhanced version
+        async function analyzeBehaviorFrame() {
+            await enhancedAnalyzeBehaviorFrame();
+        }
+
+        // ...existing code...
+    </script>
+</body>
+</html>
